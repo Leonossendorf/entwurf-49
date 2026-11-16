@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script>try{var a=JSON.parse(localStorage.getItem('stp-a11y')||'{}'),c=document.documentElement.classList;for(var k in a){if(a[k])c.add(k)}}catch(e){}</script>
 </head>
 <body>
@@ -54,14 +54,15 @@
 <header class="kopf" id="kopf">
   <div class="innen kopf__in">
     <a class="marke" href="./" aria-label="St. Petronilla, Katholische Kirche Wettringen, zur Startseite">
-      <svg aria-hidden="true"><use href="#logo"/></svg>
-      <span class="marke__text"><span class="marke__name">ST. PETRONILLA</span><span class="marke__zeile">Katholische Kirche Wettringen</span></span>
+      <svg class="marke__bild" viewBox="10 0 830 594" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="marke__name">ST. PETRONILLA</span>
+      <span class="marke__zeile">Katholische Kirche Wettringen</span>
     </a>
     <nav class="kopf__aktionen" aria-label="Schnellzugriff">
-      <a class="kopfknopf kopfknopf--nurgross" href="#gottesdienste"><svg aria-hidden="true"><use href="#i-kalender"/></svg>Gottesdienste</a>
-      <a class="kopfknopf" href="tel:+4925571276"><svg aria-hidden="true"><use href="#i-telefon"/></svg>Pfarrbüro</a>
-      <button class="kopfknopf kopfknopf--a11y" type="button" id="a11y-knopf" aria-expanded="false" aria-controls="a11y-feld"><svg aria-hidden="true"><use href="#i-a11y"/></svg>Barriere&shy;freiheit</button>
-      <button class="kopfknopf" type="button" id="menue-knopf" aria-expanded="false" aria-controls="menue-feld"><svg aria-hidden="true"><use href="#i-menue"/></svg>Menü</button>
+      <a class="kopflink kopflink--breit" href="#gottesdienste">Gottesdienste</a>
+      <a class="kopflink kopflink--tel" href="tel:+4925571276" aria-label="Pfarrbüro anrufen: 02557 1276"><svg aria-hidden="true"><use href="#i-telefon"/></svg><span>02557 1276</span></a>
+      <button class="kopfrund" type="button" id="a11y-knopf" aria-expanded="false" aria-controls="a11y-feld" aria-label="Barrierefreiheit" title="Barrierefreiheit"><svg aria-hidden="true"><use href="#i-a11y"/></svg></button>
+      <button class="kopflink kopflink--menue" type="button" id="menue-knopf" aria-expanded="false" aria-controls="menue-feld"><svg aria-hidden="true"><use href="#i-menue"/></svg><span>Menü</span></button>
     </nav>
   </div>
 
@@ -87,9 +88,8 @@
         <li><a href="https://www.youtube.com/@st.petronillawettringen2017" rel="noopener">Livestream</a></li>
         <li><a href="#termine">Was ansteht</a></li></ul></div>
       <div class="menue__gruppe"><h2>Gemeinde</h2><ul>
-        <li><a href="#neues">Neues aus dem Hiärtken</a></li>
+        <li><a href="#neues">Neuigkeiten</a></li>
         <li><a href="#gruppen">Gruppen und Einrichtungen</a></li>
-        <li><a href="messdiener.html">Messdiener</a></li>
         <li><a href="#geschichte">Geschichte</a></li></ul></div>
       <div class="menue__gruppe"><h2>Wenn Sie uns brauchen</h2><ul>
         <li><a href="#anliegen" data-anliegen="Taufe">Taufe</a></li>
@@ -109,12 +109,12 @@
 
 <!-- Startbild -->
 <section class="held" aria-labelledby="titel">
+ <div class="innen held__in">
   <div class="held__bild">
     <picture>
       <source srcset="img/kirche-sued.webp" type="image/webp">
       <img src="img/kirche-sued.jpg" width="768" height="1024" alt="Die Pfarrkirche St. Petronilla aus Sandstein mit rotem Ziegeldach und grünem Kupferturm vor blauem Himmel" fetchpriority="high">
     </picture>
-    <p class="held__bildzeile">Pfarrkirche St. Petronilla · Foto: Chala123, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" rel="noopener">CC BY-SA 3.0</a></p>
   </div>
   <div class="held__panel">
     <p class="held__ort">Katholische Kirchengemeinde in Wettringen und Bilk</p>
@@ -133,6 +133,7 @@
       <a class="knopf knopf--hell" href="https://www.youtube.com/@st.petronillawettringen2017" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Livestream</a>
     </div>
   </div>
+ </div>
 </section>
 
 <!-- Gottesdienste -->
@@ -164,7 +165,7 @@
         </div>
         <div role="tabpanel" id="plan-regel" aria-labelledby="tab-regel" hidden>
           <ul class="plan" id="plan-regel-liste"></ul>
-          <p class="plan__hinweis">Freitags ist seit den Sommerferien nur noch am Herz-Jesu-Freitag (erster Freitag im Monat) Messe in Wettringen. An den anderen Freitagen sind Sie zur Messe in St. Anna in Neuenkirchen eingeladen.</p>
+          <p class="plan__hinweis">Freitags ist nur am Herz-Jesu-Freitag (erster Freitag im Monat) Messe in Wettringen. An den anderen Freitagen sind Sie zur Messe in St. Anna in Neuenkirchen eingeladen.</p>
         </div>
       </div>
       <aside class="seitenkasten einblenden" aria-label="Gut zu wissen">
@@ -186,15 +187,15 @@
   </div>
 </section>
 
-<!-- Neues aus dem Hiärtken -->
+<!-- Neuigkeiten -->
 <section class="abschnitt" id="neues" aria-labelledby="neues-titel">
   <div class="innen">
     <div class="abschnitt__kopf einblenden">
       <div>
         <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>Geschrieben vom Pfarrbüro und von den Gruppen</p>
-        <h2 id="neues-titel">Neues aus dem Hiärtken</h2>
+        <h2 id="neues-titel">Neuigkeiten aus der Gemeinde</h2>
       </div>
-      <p>Hier schreiben das Pfarrbüro, die Messdiener, die Bücherei, die Verbände und Kreise selbst. Jeder Beitrag steht auch auf der Seite der Gruppe.</p>
+      <p>Diese Beiträge schreiben das Pfarrbüro und die Gruppen selbst, mit Terminen und Fotos.</p>
     </div>
     <ul class="chips" aria-label="Beiträge filtern" id="beitrag-filter">
       <li><button class="chip" type="button" data-gruppe="alle" aria-pressed="true">Alle</button></li>
@@ -236,9 +237,9 @@
           <span class="beitrag__beispiel">Beispielbeitrag</span>
           <div class="beitrag__text">
             <p class="beitrag__von"><i aria-hidden="true"></i>Messdiener Wettringen</p>
-            <h3><a href="messdiener.html">Budenzauber: Reibeplätzchen mit Apfelmus</a></h3>
+            <h3>Budenzauber: Reibeplätzchen mit Apfelmus</h3>
             <p>So könnte ein Beitrag der Messdiener aussehen: Im Winter verkaufen wir beim Budenzauber wieder Reibeplätzchen mit Apfelmus. Kommt vorbei!</p>
-            <p class="beitrag__termin"><svg aria-hidden="true"><use href="#i-kalender"/></svg>Termin trägt die Leiterrunde ein</p>
+            <p class="beitrag__termin"><svg aria-hidden="true"><use href="#i-kalender"/></svg>Datum und Uhrzeit tragen die Messdiener selbst ein</p>
           </div>
         </article>
         <article class="beitrag einblenden" data-gruppe="musik" style="--farbe:#9a6b12">
@@ -277,71 +278,14 @@
       </div>
 
       <aside class="selbst einblenden" aria-labelledby="selbst-titel">
-        <h3 id="selbst-titel">Ihre Gruppe schreibt selbst</h3>
-        <p>Jede Gruppe bekommt einen eigenen Zugang. Ein Beitrag ist so schnell geschrieben wie eine E-Mail, auch am Handy.</p>
-        <ol>
-          <li><strong>Anmelden</strong>mit dem Zugang der Gruppe</li>
-          <li><strong>Schreiben</strong>Überschrift, ein paar Sätze, auf Wunsch ein Foto und ein Termin</li>
-          <li><strong>Veröffentlichen</strong>Der Beitrag steht sofort hier und auf der Seite der Gruppe.</li>
-        </ol>
+        <h3 id="selbst-titel">Die Gruppen pflegen ihre Inhalte selbst</h3>
+        <p>Messdiener, Bücherei, Chöre und Verbände bekommen jeweils einen eigenen Zugang. Damit tragen sie ihre Neuigkeiten, Termine und Fotos selbst ein, ohne Umweg über das Pfarrbüro.</p>
+        <p>Programmierkenntnisse braucht dafür niemand.</p>
         <ul class="selbst__gruppen" aria-label="Zum Beispiel">
           <li>Messdiener</li><li>Bücherei</li><li>kfd</li><li>Kolping</li><li>KLJB</li><li>Pfadfinder</li><li>Chöre</li><li>Elisabeth-Konferenz</li>
         </ul>
-        <button class="knopf" type="button" id="editor-auf" aria-expanded="false" aria-controls="editor">Selbst ausprobieren</button>
-        <p class="selbst__klein">Programmierkenntnisse braucht dafür niemand.</p>
       </aside>
     </div>
-
-    <form class="editor" id="editor" hidden novalidate aria-labelledby="editor-titel">
-      <div class="editor__kopf">
-        <div>
-          <h3 id="editor-titel">Neuer Beitrag</h3>
-          <p class="feld__hilfe">Probieren Sie es aus. Im Entwurf wird nichts gespeichert oder versendet, der Beitrag erscheint nur auf Ihrem Bildschirm.</p>
-        </div>
-        <button class="knopf knopf--hell" type="button" id="editor-zu">Schließen</button>
-      </div>
-      <div class="editor__raster">
-        <fieldset class="feld breit">
-          <legend>Für welche Gruppe schreiben Sie?</legend>
-          <div class="chips" id="editor-gruppe">
-            <button class="chip" type="button" aria-pressed="true" data-wert="Messdiener Wettringen" data-gruppe="messdiener">Messdiener</button>
-            <button class="chip" type="button" aria-pressed="false" data-wert="KÖB St. Petronilla" data-gruppe="kreise">Bücherei</button>
-            <button class="chip" type="button" aria-pressed="false" data-wert="kfd St. Petronilla" data-gruppe="kreise">kfd</button>
-            <button class="chip" type="button" aria-pressed="false" data-wert="Kolpingsfamilie Wettringen" data-gruppe="kreise">Kolping</button>
-            <button class="chip" type="button" aria-pressed="false" data-wert="Petronillachor" data-gruppe="musik">Petronillachor</button>
-            <button class="chip" type="button" aria-pressed="false" data-wert="Pfarrbüro" data-gruppe="pfarrbuero">Pfarrbüro</button>
-          </div>
-        </fieldset>
-        <div class="feld breit">
-          <label for="e-titel">Überschrift</label>
-          <input id="e-titel" name="titel" type="text" maxlength="90" placeholder="z. B. Neue Messdiener gesucht" required>
-          <p class="fehler" id="e-titel-fehler" hidden>Bitte eine Überschrift eintragen.</p>
-        </div>
-        <div class="feld breit">
-          <label for="e-text">Text</label>
-          <textarea id="e-text" name="text" placeholder="Ein paar Sätze zu Ihrem Beitrag …"></textarea>
-        </div>
-        <div class="feld">
-          <label for="e-datum">Termin <span class="feld__hilfe">(Angabe optional)</span></label>
-          <input id="e-datum" name="datum" type="date">
-        </div>
-        <div class="feld">
-          <span class="feld__titel" id="e-foto-titel">Foto <span class="feld__hilfe">(Angabe optional)</span></span>
-          <div class="dateiwahl">
-            <input id="e-foto" name="foto" type="file" accept="image/*" aria-labelledby="e-foto-titel">
-            <label class="knopf knopf--hell" for="e-foto">Foto auswählen</label>
-            <span class="dateiwahl__name" id="e-foto-name">Kein Foto gewählt</span>
-          </div>
-        </div>
-      </div>
-      <div class="formfuss">
-        <button class="knopf knopf--rot" type="submit">Beitrag veröffentlichen</button>
-        <p>Entwurf: Der Beitrag wird nicht gespeichert und nicht versendet.</p>
-      </div>
-      <div class="erfolg" id="editor-erfolg" hidden role="status">
-        <strong>So einfach geht es.</strong> Ihr Beitrag steht jetzt oben in der Liste. In der fertigen Website wäre er sofort für alle sichtbar, auf der Startseite und auf der Seite Ihrer Gruppe.
-      </div>
-    </form>
   </div>
 </section>
 
@@ -353,7 +297,7 @@
         <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>Termine aus der Gemeinde</p>
         <h2 id="termine-titel">Was ansteht</h2>
       </div>
-      <p>Mit einem Tipp landet jeder Termin im eigenen Kalender, am Handy wie am Computer.</p>
+      <p>Termine tragen das Pfarrbüro und die Gruppen selbst ein. Mit einem Tipp landet jeder Termin im eigenen Kalender.</p>
     </div>
     <ul class="termine" id="termine-liste">
       <li class="termin einblenden" data-start="2026-11-18T00:00" data-ende="2026-11-18T23:59" data-ganztags="1" data-titel="Anmeldeschluss Erstkommunion 2027" data-ort="Pfarrhaus, Haverkamp 1, Wettringen">
@@ -406,7 +350,7 @@
       <li><button class="chip" type="button" data-kat="welt" aria-pressed="false">Weltkirche</button></li>
     </ul>
     <div class="gruppen__raster" id="gruppen-liste">
-      <article class="gruppe" data-kat="jugend"><h3><a href="messdiener.html">Messdiener</a><span class="gruppe__marke">eigene Seite</span></h3><p>Dienst am Altar, Gruppenstunden, Himmelfahrtslager und viele Aktionen übers Jahr.</p><p class="gruppe__kontakt"><a href="mailto:messdienerwettringen@gmail.com">messdienerwettringen@gmail.com</a> · <a href="https://www.instagram.com/messdienerwettringen/" rel="noopener">Instagram</a></p></article>
+      <article class="gruppe" data-kat="jugend"><h3>Messdiener</h3><p>Dienst am Altar, Gruppenstunden, Himmelfahrtslager und viele Aktionen übers Jahr.</p><p class="gruppe__kontakt"><a href="mailto:messdienerwettringen@gmail.com">messdienerwettringen@gmail.com</a> · <a href="https://www.instagram.com/messdienerwettringen/" rel="noopener">Instagram</a></p></article>
       <article class="gruppe" data-kat="kinder"><h3>Kita St. Martin</h3><p>Vier Gruppen, rund 80 Kinder von 0 bis 6 Jahren, „Haus der kleinen Forscher“.</p><p class="gruppe__wann">Haverkamp 1a · Leitung: Karin Raue</p><p class="gruppe__kontakt"><a href="tel:+4925571551">02557 1551</a></p></article>
       <article class="gruppe" data-kat="kinder"><h3>Kita St. Monika</h3><p>Offenes Konzept für Kinder von 0 bis 6 Jahren, „plusKITA“ und „Literatur-Kita NRW“.</p><p class="gruppe__wann">Frankostraße 6 · Leitung: Andrea Laurenz</p><p class="gruppe__kontakt"><a href="tel:+4925579299330">02557 9299330</a></p></article>
       <article class="gruppe" data-kat="kinder"><h3>Familienzentrum St. Petronilla</h3><p>Beide Kitas im Verbund, seit 2009 zertifiziertes Familienzentrum NRW: Beratung, Elterncafé, Tagespflege.</p><p class="gruppe__wann">Geöffnet 7 bis 17 Uhr</p><p class="gruppe__kontakt"><a href="http://www.fz-petronilla.de" rel="noopener">fz-petronilla.de</a></p></article>
@@ -531,7 +475,7 @@
         <h3 class="versteckt">Seelsorger</h3>
         <div class="leute">
           <div class="person"><picture><source srcset="img/schmedes.webp" type="image/webp"><img src="img/schmedes.jpg" width="480" height="480" alt="Pfarrer Bernhard Schmedes" loading="lazy"></picture><div><h3>Pfarrer Bernhard Schmedes</h3><p>Leitender Pfarrer<br><a href="mailto:schmedes@bistum-muenster.de">schmedes@bistum-muenster.de</a></p></div></div>
-          <div class="person"><picture><source srcset="img/joji.webp" type="image/webp"><img src="img/joji.jpg" width="480" height="480" alt="Pater Joji" loading="lazy"></picture><div><h3>Pater Joji</h3><p>Seelsorger in Wettringen</p></div></div>
+          <div class="person"><picture><source srcset="img/joji.webp" type="image/webp"><img src="img/joji.jpg" width="480" height="480" alt="Pater Joji" loading="lazy"></picture><div><h3>Pater Joji</h3><p>Kontakt über das Pfarrbüro</p></div></div>
           <div class="person"><picture><source srcset="img/maibaum.webp" type="image/webp"><img src="img/maibaum.jpg" width="480" height="480" alt="Diakon Michael Maibaum" loading="lazy"></picture><div><h3>Diakon Michael Maibaum</h3><p><a href="tel:+491741774668">0174 1774668</a></p></div></div>
           <div class="person"><span class="person__initialen" aria-hidden="true">BR</span><div><h3>Diakon Bernhard Rathmer</h3><p><a href="tel:+492557541">02557 541</a></p></div></div>
         </div>
@@ -557,7 +501,7 @@
         <p><strong>Katholische Kirchengemeinde St. Petronilla</strong><br>Haverkamp 1, 48493 Wettringen<br><a href="tel:+4925571276">02557 1276</a></p>
       </div>
       <div><h2>Gottesdienste</h2><ul><li><a href="#gottesdienste">Gottesdienstplan</a></li><li><a href="https://www.youtube.com/@st.petronillawettringen2017" rel="noopener">Livestream</a></li><li><a href="#termine">Was ansteht</a></li></ul></div>
-      <div><h2>Gemeinde</h2><ul><li><a href="#neues">Neues aus dem Hiärtken</a></li><li><a href="#gruppen">Gruppen</a></li><li><a href="messdiener.html">Messdiener</a></li><li><a href="https://www.bistum-muenster.de" rel="noopener">Bistum Münster</a></li></ul></div>
+      <div><h2>Gemeinde</h2><ul><li><a href="#neues">Neuigkeiten</a></li><li><a href="#gruppen">Gruppen</a></li><li><a href="https://www.bistum-muenster.de" rel="noopener">Bistum Münster</a></li></ul></div>
       <div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="barrierefreiheit.html">Erklärung zur Barrierefreiheit</a></li></ul></div>
     </div>
     <div class="fuss__entwurf">
@@ -568,6 +512,6 @@
 </footer>
 
 <div class="vorlesen-leiste" id="vorlesen-leiste" hidden role="status"><span id="vorlesen-text">Die Seite wird vorgelesen.</span><button type="button" id="vorlesen-stopp">Anhalten</button></div>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=4"></script>
 </body>
 </html>

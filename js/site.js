@@ -5,6 +5,10 @@ var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var html=document.documentElement;
 
+/* Kopfhöhe messen (für Klappfelder und Sprungziele) */
+var kopfEl=document.getElementById('kopf');
+function kopfHoehe(){if(kopfEl)html.style.setProperty('--kopf',kopfEl.querySelector('.kopf__in').offsetHeight+'px');}
+kopfHoehe();window.addEventListener('resize',kopfHoehe);
 /* ---------- Klappfelder: Menü und Barrierefreiheit ---------- */
 var felder=[['menue-knopf','menue-feld'],['a11y-knopf','a11y-feld']];
 function zu(ausser){felder.forEach(function(p){if(p[0]===ausser)return;var k=document.getElementById(p[0]),f=document.getElementById(p[1]);if(k&&f){k.setAttribute('aria-expanded','false');f.hidden=true;}});}
@@ -23,7 +27,7 @@ function speichern(){try{localStorage.setItem('stp-a11y',JSON.stringify(gespeich
 function zeige(b,an){b.setAttribute('aria-pressed',an?'true':'false');var z=b.querySelector('.schalter__zustand');if(z)z.textContent=an?'an':'aus';}
 $$('.schalter[data-klasse]').forEach(function(b){
   var k=b.getAttribute('data-klasse');zeige(b,html.classList.contains(k));
-  b.addEventListener('click',function(){var an=!html.classList.contains(k);html.classList.toggle(k,an);gespeichert[k]=an;speichern();zeige(b,an);});
+  b.addEventListener('click',function(){var an=!html.classList.contains(k);html.classList.toggle(k,an);gespeichert[k]=an;speichern();zeige(b,an);kopfHoehe();});
 });
 
 /* ---------- Vorlesen ---------- */
