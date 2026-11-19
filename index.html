@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=9">
 <script>try{var a=JSON.parse(localStorage.getItem('stp-a11y')||'{}'),c=document.documentElement.classList;for(var k in a){if(a[k])c.add(k)}}catch(e){}</script>
 </head>
 <body>
@@ -66,10 +66,9 @@
     </nav>
   </div>
 
-  <div class="klappfeld a11y" id="a11y-feld" hidden>
-    <div class="innen a11y__in">
-      <h2 class="a11y__titel">Seite anpassen</h2>
-      <button class="knopf knopf--hell a11y__zu" type="button" data-schliessen>Schließen</button>
+  <div class="a11y" id="a11y-feld" role="dialog" aria-label="Seite anpassen" hidden>
+    <div class="a11y__in">
+      <div class="a11y__kopf"><h2 class="a11y__titel">Seite anpassen</h2><button class="a11y__zu" type="button" data-schliessen aria-label="Einstellungen schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
       <ul class="a11y__liste">
         <li><button class="schalter" type="button" data-klasse="gross" aria-pressed="false"><span class="schalter__text">Große Schrift</span><span class="schalter__zustand">aus</span><span class="schalter__spur" aria-hidden="true"></span></button></li>
         <li><button class="schalter" type="button" data-klasse="kontrast" aria-pressed="false"><span class="schalter__text">Starker Kontrast</span><span class="schalter__zustand">aus</span><span class="schalter__spur" aria-hidden="true"></span></button></li>
@@ -512,6 +511,6 @@
 </footer>
 
 <div class="vorlesen-leiste" id="vorlesen-leiste" hidden role="status"><span id="vorlesen-text">Die Seite wird vorgelesen.</span><button type="button" id="vorlesen-stopp">Anhalten</button></div>
-<script src="js/site.js?v=4"></script>
+<script src="js/site.js?v=8"></script>
 </body>
 </html>

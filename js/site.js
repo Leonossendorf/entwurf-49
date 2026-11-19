@@ -9,12 +9,29 @@ var html=document.documentElement;
 var kopfEl=document.getElementById('kopf');
 function kopfHoehe(){if(kopfEl)html.style.setProperty('--kopf',kopfEl.querySelector('.kopf__in').offsetHeight+'px');}
 kopfHoehe();window.addEventListener('resize',kopfHoehe);
+/* Einstellungsfeld: hängt unter dem Symbol, scrollt mit der Seite weg (nicht mit dem Kopf mit) */
+var aFeld=document.getElementById('a11y-feld'),aKnopf=document.getElementById('a11y-knopf');
+if(aFeld){document.body.appendChild(aFeld);}
+function feldPlatzieren(){
+  if(!aFeld||aFeld.hidden||!aKnopf)return;
+  var r=aKnopf.getBoundingClientRect(),k=kopfEl?kopfEl.getBoundingClientRect():{bottom:r.bottom};
+  var w=aFeld.offsetWidth,vw=document.documentElement.clientWidth;
+  var links=Math.min(Math.max(12,r.right-w),vw-w-12);
+  aFeld.style.left=Math.max(12,links)+'px';
+  aFeld.style.top=(window.scrollY+k.bottom+8)+'px';
+}
+window.addEventListener('resize',feldPlatzieren);
+window.addEventListener('scroll',function(){
+  if(!aFeld||aFeld.hidden)return;
+  var r=aFeld.getBoundingClientRect(),k=kopfEl?kopfEl.getBoundingClientRect().bottom:0;
+  if(r.bottom<k+10){aFeld.hidden=true;if(aKnopf)aKnopf.setAttribute('aria-expanded','false');}
+},{passive:true});
 /* ---------- Klappfelder: Menü und Barrierefreiheit ---------- */
 var felder=[['menue-knopf','menue-feld'],['a11y-knopf','a11y-feld']];
 function zu(ausser){felder.forEach(function(p){if(p[0]===ausser)return;var k=document.getElementById(p[0]),f=document.getElementById(p[1]);if(k&&f){k.setAttribute('aria-expanded','false');f.hidden=true;}});}
 felder.forEach(function(p){
   var k=document.getElementById(p[0]),f=document.getElementById(p[1]);if(!k||!f)return;
-  k.addEventListener('click',function(e){e.stopPropagation();var auf=k.getAttribute('aria-expanded')==='true';zu(p[0]);k.setAttribute('aria-expanded',auf?'false':'true');f.hidden=auf;if(!auf){var z=f.querySelector('button,a');if(z&&p[0]==='a11y-knopf')z.focus();}});
+  k.addEventListener('click',function(e){e.stopPropagation();var auf=k.getAttribute('aria-expanded')==='true';zu(p[0]);k.setAttribute('aria-expanded',auf?'false':'true');f.hidden=auf;if(!auf&&f===aFeld)feldPlatzieren();if(!auf){var z=f.querySelector('button,a');if(z&&p[0]==='a11y-knopf')z.focus();}});
   f.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('a'))zu();});
 });
 document.addEventListener('click',function(){zu();});
@@ -27,7 +44,7 @@ function speichern(){try{localStorage.setItem('stp-a11y',JSON.stringify(gespeich
 function zeige(b,an){b.setAttribute('aria-pressed',an?'true':'false');var z=b.querySelector('.schalter__zustand');if(z)z.textContent=an?'an':'aus';}
 $$('.schalter[data-klasse]').forEach(function(b){
   var k=b.getAttribute('data-klasse');zeige(b,html.classList.contains(k));
-  b.addEventListener('click',function(){var an=!html.classList.contains(k);html.classList.toggle(k,an);gespeichert[k]=an;speichern();zeige(b,an);kopfHoehe();});
+  b.addEventListener('click',function(){var an=!html.classList.contains(k);html.classList.toggle(k,an);gespeichert[k]=an;speichern();zeige(b,an);kopfHoehe();feldPlatzieren();});
 });
 
 /* ---------- Vorlesen ---------- */
