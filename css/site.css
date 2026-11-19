@@ -29,7 +29,7 @@ html.zeilen body{letter-spacing:.02em;word-spacing:.08em}
 html.kontrast{--ink:#000;--text:#000;--grau:#000;--grau-hell:#000;--rot:#a00000;--rot-dunkel:#7a0000;--blau-text:#003f63;--flaeche:#fff;--flaeche-2:#fff;--linie:#000}
 html.kontrast a{text-decoration:underline!important}
 html.kontrast .knopf,html.kontrast .chip[aria-pressed="true"],html.kontrast .chip.aktiv{background:#000!important;color:#fff!important;border-color:#000!important}
-html.kontrast .held__panel,html.kontrast .fuss{background:#000!important;color:#fff!important}
+html.kontrast .fuss{background:#000!important;color:#fff!important}
 html.kontrast img{filter:contrast(1.08)}
 html.ruhig *,html.ruhig *::before,html.ruhig *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 
@@ -469,3 +469,23 @@ main a{overflow-wrap:anywhere}
 .knopf{max-width:100%;white-space:normal;text-align:left}
 body{overflow-x:clip}
 .reiter button{flex:1 1 0;min-width:0}
+
+/* Schalter: Text, Zustand und Regler überlappen nie (auch mit großer Schrift) */
+.a11y__liste{grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr))}
+.schalter{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px}
+.schalter__text{min-width:0;line-height:1.25}
+.schalter__zustand{margin:0}
+html.kontrast .schalter{background:#fff;border-color:#000}
+html.kontrast .schalter__spur{background:#666}
+html.kontrast .held__bild{background:#fff}
+/* Lange Wörter (z. B. Beichtgelegenheit) brechen sauber um */
+.naechste li{grid-template-columns:7.2em minmax(0,1fr)}
+@media (max-width:370px){.naechste li{grid-template-columns:5.6em minmax(0,1fr)}}
+.naechste__was,.plan__eintraege li > span,.beitrag h3,.termin h3,.gruppe h3,.anliegen__karte h3{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.plan__tag{grid-template-columns:9.5em minmax(0,1fr)}
+@media (max-width:640px){.plan__tag{grid-template-columns:minmax(0,1fr)}}
+.plan__eintraege li{grid-template-columns:4.2em minmax(0,1fr)}
+html.gross .naechste li{grid-template-columns:6.4em minmax(0,1fr);gap:4px 12px}
+.sprung{top:0;transform:translateY(-150%);font-size:16px}
+.sprung:focus{top:12px;transform:none}
+html.kontrast .marke{text-decoration:none!important}
