@@ -1,4 +1,4 @@
-/* St. Petronilla Wettringen – Entwurf von Leon Oßendorf */
+/* St. Petronilla Wettringen – Website von Leon Oßendorf */
 (function(){
 'use strict';
 var $=function(s,c){return (c||document).querySelector(s)};
@@ -75,22 +75,23 @@ var stopp=document.getElementById('vorlesen-stopp');if(stopp)stopp.addEventListe
 
 /* ---------- Gottesdienste ---------- */
 var ORTE={petronilla:'Pfarrkirche St. Petronilla',michael:'St. Michael, Bilk',marienheim:'Marienheim',elisabeth:'Caritas-Elisabethstift'};
-/* Gottesdienstordnung 14.–21.11.2026 (Quelle: st-petronilla-wettringen.de) */
-var ORDNUNG={bis:new Date(2026,10,21,12,0),von:new Date(2026,10,14,0,0),eintraege:[
- ['2026-11-14','17:00','petronilla','Vorabendmesse'],
- ['2026-11-15','08:00','petronilla','Heilige Messe'],
- ['2026-11-15','09:30','michael','Heilige Messe'],
- ['2026-11-15','11:00','petronilla','Heilige Messe','live'],
- ['2026-11-15','14:30','michael','Heilige Messe mit Firmung der Kinder der Elisabeth-Schule, mitgestaltet vom Projektchor'],
- ['2026-11-16','10:00','marienheim','Heilige Messe'],
- ['2026-11-17','10:15','elisabeth','Heilige Messe'],
- ['2026-11-18','14:30','petronilla','Heilige Messe zur Jahreshauptversammlung der Elisabeth-Konferenz'],
- ['2026-11-19','19:30','petronilla','Heilige Messe'],
- ['2026-11-20','19:00','petronilla','Beichtgelegenheit'],
- ['2026-11-21','09:00','petronilla','Heilige Messe']
+/* Gottesdienstordnung der Woche (Quelle: Pfarrbüro). Spalten: Datum, Uhrzeit, Ort, Gottesdienst, 'live' oder '', Zelebrant (optional).
+   Messintentionen werden hier nie eingetragen. */
+var ORDNUNG={von:new Date(2026,11,5,0,0),bis:new Date(2026,11,12,12,0),text:'5. bis 12. Dezember',eintraege:[
+ ['2026-12-05','17:00','petronilla','Vorabendmesse'],
+ ['2026-12-06','08:00','petronilla','Heilige Messe'],
+ ['2026-12-06','09:30','michael','Heilige Messe'],
+ ['2026-12-06','11:00','petronilla','Heilige Messe, zugleich Kolping-Gedenktag','live'],
+ ['2026-12-06','14:00','petronilla','Tauffeier'],
+ ['2026-12-06','15:00','petronilla','Tauffeier'],
+ ['2026-12-07','10:00','marienheim','Wortgottesdienst'],
+ ['2026-12-08','10:15','elisabeth','Wortgottesdienst mit Kommunionfeier'],
+ ['2026-12-10','19:30','petronilla','Heilige Messe'],
+ ['2026-12-11','19:00','petronilla','Beichtgelegenheit'],
+ ['2026-12-12','09:00','petronilla','Heilige Messe']
 ]};
 /* Besondere Termine außerhalb der Ordnung */
-var BESONDERS={'2026-11-22 11:00':['petronilla','Heilige Messe mit Firmung','live']};
+var BESONDERS={};
 /* Regelmäßige Zeiten (Quelle: Seite „Gottesdienstzeiten“) – Tag: 0=So … 6=Sa */
 var REGEL=[
  [6,'09:00','petronilla','Heilige Messe'],
@@ -110,7 +111,7 @@ function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+
 function mitZeit(tag,zeit){var p=zeit.split(':');var d=new Date(tag);d.setHours(+p[0],+p[1],0,0);return d;}
 function gottesdiensteAm(tag){
   var start=new Date(tag);start.setHours(0,0,0,0);var key=iso(start),liste=[];
-  ORDNUNG.eintraege.forEach(function(e){if(e[0]===key)liste.push({zeit:mitZeit(start,e[1]),t:e[1],ort:e[2],was:e[3],live:e[4]==='live'})});
+  ORDNUNG.eintraege.forEach(function(e){if(e[0]===key)liste.push({zeit:mitZeit(start,e[1]),t:e[1],ort:e[2],was:e[3],live:e[4]==='live',zel:e[5]||''})});
   REGEL.forEach(function(r){
     if(r[0]!==start.getDay())return;if(r[4]==='erster'&&start.getDate()>7)return;
     var z=mitZeit(start,r[1]);if(z>=ORDNUNG.von&&z<ORDNUNG.bis)return;
@@ -121,6 +122,7 @@ function gottesdiensteAm(tag){
   liste.sort(function(a,b){return a.zeit-b.zeit});return liste;
 }
 var jetzt=new Date();
+try{var testzeit=new URLSearchParams(location.search).get('testzeit');if(testzeit)jetzt=new Date(testzeit);}catch(e){}
 function tagName(d){var h=new Date(jetzt);h.setHours(0,0,0,0);var x=new Date(d);x.setHours(0,0,0,0);var diff=Math.round((x-h)/864e5);if(diff===0)return 'Heute';if(diff===1)return 'Morgen';return TAGE[d.getDay()];}
 function datumKurz(d){return d.getDate()+'. '+MONATE[d.getMonth()];}
 var ortFilter='alle';
@@ -130,7 +132,7 @@ function naechste(){
   var ol=document.getElementById('naechste-liste');if(!ol)return;
   var out=[],tag=new Date(jetzt);
   for(var i=0;i<14&&out.length<3;i++){gottesdiensteAm(tag).forEach(function(g){if(out.length<3&&g.zeit.getTime()+45*60000>jetzt.getTime())out.push(g)});tag.setDate(tag.getDate()+1);}
-  ol.innerHTML=out.map(function(g){var laeuft=g.zeit<=jetzt;return '<li><span class="naechste__tag">'+tagName(g.zeit)+'<small>'+datumKurz(g.zeit)+'</small></span><span class="naechste__was"><span class="naechste__zeit">'+g.t+'</span>'+esc(g.was)+(laeuft?'<span class="marker">läuft gerade</span>':'')+(g.live?'<span class="marker marker--blau">Livestream</span>':'')+'<span class="naechste__ort">'+ORTE[g.ort]+'</span></span></li>'}).join('');
+  ol.innerHTML=out.map(function(g){var laeuft=g.zeit<=jetzt;return '<li><span class="naechste__tag">'+tagName(g.zeit)+'<small>'+datumKurz(g.zeit)+'</small></span><span class="naechste__was"><span class="naechste__zeit">'+g.t+'</span>'+esc(g.was)+(laeuft?'<span class="marker">läuft gerade</span>':'')+(g.live?'<span class="marker marker--blau">Livestream</span>':'')+'<span class="naechste__ort">'+ORTE[g.ort]+(g.zel?' · '+esc(g.zel):'')+'</span></span></li>'}).join('');
 }
 function planWoche(){
   var ul=document.getElementById('plan-woche-liste');if(!ul)return;
@@ -139,7 +141,7 @@ function planWoche(){
     var g=gottesdiensteAm(tag).filter(function(x){return ortFilter==='alle'||x.ort===ortFilter});
     var heute=i===0;
     rows.push('<li class="plan__tag'+(heute?' heute':'')+'"><span class="plan__datum">'+tagName(tag)+(tagName(tag)!==TAGE[tag.getDay()]?', '+TAGE[tag.getDay()]:'')+'<small>'+datumKurz(tag)+'</small></span>'+
-      (g.length?'<ul class="plan__eintraege">'+g.map(function(x){return '<li'+(heute&&x.zeit.getTime()+45*60000<jetzt.getTime()?' class="vorbei"':'')+'><span class="plan__zeit">'+x.t+'</span><span>'+esc(x.was)+(x.live?' <span class="marker marker--blau">Livestream</span>':'')+'<br><span class="plan__ort">'+ORTE[x.ort]+'</span></span></li>'}).join('')+'</ul>':'<span class="plan__ort">Kein Gottesdienst'+(ortFilter==='alle'?'':' an diesem Ort')+'</span>')+'</li>');
+      (g.length?'<ul class="plan__eintraege">'+g.map(function(x){return '<li'+(heute&&x.zeit.getTime()+45*60000<jetzt.getTime()?' class="vorbei"':'')+'><span class="plan__zeit">'+x.t+'</span><span>'+esc(x.was)+(x.live?' <span class="marker marker--blau">Livestream</span>':'')+'<br><span class="plan__ort">'+ORTE[x.ort]+(x.zel?' · Zelebrant: '+esc(x.zel):'')+'</span></span></li>'}).join('')+'</ul>':'<span class="plan__ort">Kein Gottesdienst'+(ortFilter==='alle'?'':' an diesem Ort')+'</span>')+'</li>');
     tag.setDate(tag.getDate()+1);
   }
   ul.innerHTML=rows.join('');
@@ -152,8 +154,25 @@ function planRegel(){
     return '<li class="plan__tag"><span class="plan__datum">'+namen[t]+(t===6?'<small>Vormittag und Vorabend</small>':'')+'</span>'+(g.length?'<ul class="plan__eintraege">'+g.map(function(r){return '<li><span class="plan__zeit">'+r[1]+'</span><span>'+esc(r[3])+(r[4]==='erster'?' <small>(nur am ersten '+namen[t]+' im Monat)</small>':'')+(r[4]==='live'?' <span class="marker marker--blau">Livestream</span>':'')+'<br><span class="plan__ort">'+ORTE[r[2]]+'</span></span></li>'}).join('')+'</ul>':'<span class="plan__ort">Kein regelmäßiger Gottesdienst'+(ortFilter==='alle'?'':' an diesem Ort')+'</span>')+'</li>';
   }).join('');
 }
-naechste();planWoche();planRegel();
-setInterval(function(){jetzt=new Date();naechste();},60000);
+function planStand(){var s=document.getElementById('plan-stand');if(!s)return;
+  s.textContent=jetzt<ORDNUNG.bis?'Stand: Gottesdienstordnung vom '+ORDNUNG.text+'. Danach folgen die regelmäßigen Zeiten.':'Die Gottesdienstordnung für diese Woche ist noch nicht eingetragen. Angezeigt sind die regelmäßigen Zeiten, an Feiertagen kann es Änderungen geben.';}
+/* Livestream-Leiste: ab dem Vortag bis eine Stunde nach Ende der Messe */
+function liveLeiste(){
+  var l=document.getElementById('live-leiste'),tx=document.getElementById('live-text');if(!l||!tx)return;
+  var tag=new Date(jetzt);tag.setDate(tag.getDate()-1);var treffer=null;
+  for(var i=0;i<3&&!treffer;i++){gottesdiensteAm(tag).forEach(function(g){if(treffer||!g.live)return;
+    var ab=new Date(g.zeit);ab.setDate(ab.getDate()-1);ab.setHours(0,0,0,0);var ende=g.zeit.getTime()+75*60000;
+    if(jetzt>=ab&&jetzt.getTime()<ende+60*60000)treffer={g:g,ende:ende};});tag.setDate(tag.getDate()+1);}
+  if(!treffer){l.hidden=true;return;}
+  var g=treffer.g,t0=g.zeit.getTime(),n=jetzt.getTime(),wort;
+  l.classList.toggle('live--jetzt',n>=t0-10*60000&&n<treffer.ende);
+  if(n>=t0-10*60000&&n<treffer.ende)wort='Jetzt live: '+g.was+' aus der Pfarrkirche';
+  else if(n>=treffer.ende)wort='Livestream von heute zum Nachschauen: '+g.was;
+  else wort='Livestream '+tagName(g.zeit).replace('Heute','heute').replace('Morgen','morgen').replace(/^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)$/,'am $1')+', '+g.t+' Uhr: '+g.was;
+  tx.textContent=wort;l.hidden=false;
+}
+naechste();planWoche();planRegel();planStand();liveLeiste();
+setInterval(function(){if(!testzeit)jetzt=new Date();naechste();liveLeiste();},60000);
 $$('#ort-filter .chip').forEach(function(b){b.addEventListener('click',function(){ortFilter=b.getAttribute('data-ort');$$('#ort-filter .chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});planWoche();planRegel();})});
 var tabs=$$('.reiter [role=tab]');
 tabs.forEach(function(t,i){
@@ -216,7 +235,13 @@ $$('[data-anliegen]').forEach(function(b){b.addEventListener('click',function(e)
 var kf=document.getElementById('kontakt-form');
 if(kf){kf.addEventListener('submit',function(e){e.preventDefault();var w=document.getElementById('kf-weg'),f=document.getElementById('kf-weg-fehler');
   if(!w.value.trim()){f.hidden=false;w.setAttribute('aria-invalid','true');w.focus();return;}
-  f.hidden=true;w.removeAttribute('aria-invalid');document.getElementById('kf-erfolg').hidden=false;});}
+  f.hidden=true;w.removeAttribute('aria-invalid');
+  var an=kfChips.filter(function(x){return x.getAttribute('aria-pressed')==='true'})[0],anl=an?an.textContent.trim():'Andere Frage';
+  var name=document.getElementById('kf-name').value.trim(),text=document.getElementById('kf-text').value.trim();
+  var body='Anliegen: '+anl+'\nName: '+(name||'-')+'\nTelefon oder E-Mail: '+w.value.trim()+'\n\n'+text;
+  window.location.href='mailto:stpetronilla-wettringen@bistum-muenster.de?subject='+encodeURIComponent('Anfrage über die Website: '+anl)+'&body='+encodeURIComponent(body);
+  document.getElementById('kf-erfolg').hidden=false;});}
+try{var pa=new URLSearchParams(location.search).get('anliegen');if(pa&&kfChips.length)anliegenWaehlen(pa);}catch(e){}
 
 /* ---------- Pfarrbüro: jetzt geöffnet? ---------- */
 var ZEITEN={1:[[9,0,12,0]],3:[[9,0,12,0]],4:[[15,0,17,0]]};

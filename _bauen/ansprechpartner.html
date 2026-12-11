@@ -1,0 +1,85 @@
+
+<section class="abschnitt abschnitt--eng" id="kontakt" aria-labelledby="buero-titel">
+  <div class="innen">
+    <div class="buero">
+      <div>
+        <h2 id="buero-titel">Pfarrbüro</h2>
+        <p class="status" id="buero-status"><i aria-hidden="true"></i><span>Öffnungszeiten</span></p>
+        <dl class="zeiten" id="buero-zeiten">
+          <dt data-tag="1">Montag</dt><dd data-tag="1">9 bis 12 Uhr</dd>
+          <dt data-tag="3">Mittwoch</dt><dd data-tag="3">9 bis 12 Uhr</dd>
+          <dt data-tag="4">Donnerstag</dt><dd data-tag="4">15 bis 17 Uhr</dd>
+        </dl>
+        <p><strong>Pfarrsekretärin Maria Brünen</strong><br>Haverkamp 1, 48493 Wettringen<br>Telefon <a href="tel:+4925571276">02557 1276</a> · Fax 02557 8162<br><a href="mailto:stpetronilla-wettringen@bistum-muenster.de">stpetronilla-wettringen@<wbr>bistum-muenster.de</a></p>
+        <p><strong>Räume im Pfarrzentrum</strong><br>Hausmeisterin Zahra Miabadi, <a href="tel:+4925574169668">02557 4169668</a></p>
+        <p><strong>Kirchenvorstand und Pfarreirat</strong><br>Vorsitz: Pfarrer Bernhard Schmedes. Anliegen an die Gremien nimmt das Pfarrbüro entgegen.</p>
+        <p><strong>Verwaltung</strong><br>Zentralrendantur Rheine, Max-Born-Straße 1, 48431 Rheine, <a href="tel:+49597192510">05971 9251-0</a></p>
+      </div>
+      <div id="seelsorge">
+        <h2>Seelsorger</h2>
+        <div class="leute">
+          <div class="person"><picture><source srcset="/img/schmedes.webp" type="image/webp"><img src="/img/schmedes.jpg" width="480" height="480" alt="Pfarrer Bernhard Schmedes" loading="lazy"></picture><div><h3>Pfarrer Bernhard Schmedes</h3><p>Leitender Pfarrer<br><a href="mailto:schmedes@bistum-muenster.de">schmedes@bistum-muenster.de</a></p></div></div>
+          <div class="person"><picture><source srcset="/img/joji.webp" type="image/webp"><img src="/img/joji.jpg" width="480" height="480" alt="Pater Joji" loading="lazy"></picture><div><h3>Pater Joji</h3><p>Kontakt über das Pfarrbüro</p></div></div>
+          <div class="person"><picture><source srcset="/img/maibaum.webp" type="image/webp"><img src="/img/maibaum.jpg" width="480" height="480" alt="Diakon Michael Maibaum" loading="lazy"></picture><div><h3>Diakon Michael Maibaum</h3><p><a href="tel:+491741774668">0174 1774668</a></p></div></div>
+          <div class="person"><span class="person__initialen" aria-hidden="true">BR</span><div><h3>Diakon Bernhard Rathmer</h3><p><a href="tel:+492557541">02557 541</a></p></div></div>        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt abschnitt--flaeche" id="nachricht" aria-labelledby="kf-titel">
+  <div class="innen">
+    <div class="kontaktform">
+      <form id="kontakt-form" novalidate aria-labelledby="kf-titel">
+        <h2 id="kf-titel">Nachricht ans Pfarrbüro</h2>
+        <fieldset class="feld">
+          <legend>Worum geht es?</legend>
+          <div class="chips" id="kf-anliegen">
+            <button class="chip" type="button" aria-pressed="false">Taufe</button>
+            <button class="chip" type="button" aria-pressed="false">Erstkommunion</button>
+            <button class="chip" type="button" aria-pressed="false">Firmung</button>
+            <button class="chip" type="button" aria-pressed="false">Hochzeit</button>
+            <button class="chip" type="button" aria-pressed="false">Krankenkommunion</button>
+            <button class="chip" type="button" aria-pressed="false">Trauerfall</button>
+            <button class="chip" type="button" aria-pressed="false">Messe für Verstorbene</button>
+            <button class="chip" type="button" aria-pressed="false">Raum im Pfarrzentrum</button>
+            <button class="chip" type="button" aria-pressed="false">Beitrag</button>
+            <button class="chip" type="button" aria-pressed="true">Andere Frage</button>
+          </div>
+        </fieldset>
+        <div class="editor__raster" style="margin-top:18px">
+          <div class="feld"><label for="kf-name">Ihr Name <span class="feld__hilfe">(Angabe optional)</span></label><input id="kf-name" type="text" autocomplete="name"></div>
+          <div class="feld"><label for="kf-weg">Telefon oder E-Mail</label><input id="kf-weg" type="text" autocomplete="email" aria-describedby="kf-weg-hilfe kf-weg-fehler"><span class="feld__hilfe" id="kf-weg-hilfe">Damit wir Ihnen antworten können.</span><p class="fehler" id="kf-weg-fehler" hidden>Bitte Telefonnummer oder E-Mail-Adresse angeben.</p></div>
+          <div class="feld breit"><label for="kf-text">Ihre Nachricht</label><textarea id="kf-text"></textarea></div>
+        </div>
+        <div class="formfuss">
+          <button class="knopf knopf--rot" type="submit"><svg aria-hidden="true"><use href="#i-mail"/></svg>Nachricht vorbereiten</button>
+          <p>Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht, Sie schicken sie selbst ab. <a href="/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <div class="erfolg" id="kf-erfolg" hidden role="status"><strong>Fast geschafft:</strong> Ihr E-Mail-Programm sollte sich jetzt geöffnet haben. Klicken Sie dort auf „Senden“. Öffnet sich nichts, schreiben Sie bitte direkt an <a href="mailto:stpetronilla-wettringen@bistum-muenster.de">stpetronilla-wettringen@<wbr>bistum-muenster.de</a> oder rufen Sie an: <a href="tel:+4925571276">02557 1276</a>.</div>
+      </form>
+      <div class="kasten">
+        <h3><svg aria-hidden="true"><use href="#i-telefon"/></svg>Lieber anrufen?</h3>
+        <p>Pfarrbüro: <a href="tel:+4925571276"><strong>02557 1276</strong></a><br>Montag und Mittwoch 9 bis 12 Uhr,<br>Donnerstag 15 bis 17 Uhr.</p>
+        <p>E-Mail: <a href="mailto:stpetronilla-wettringen@bistum-muenster.de">stpetronilla-wettringen@<wbr>bistum-muenster.de</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="orte" aria-labelledby="orte-titel">
+  <div class="innen">
+    <h2 id="orte-titel">Kirchen und Orte</h2>
+    <div class="kirchen">
+      <figure class="kirche"><picture><source srcset="/img/kirche-sued.webp" type="image/webp"><img src="/img/kirche-sued.jpg" width="768" height="1024" alt="Die Pfarrkirche St. Petronilla aus Sandstein mit grünem Kupferturm" loading="lazy"></picture><figcaption><strong>Pfarrkirche St. Petronilla</strong>Am Kirchplatz, Wettringen · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pfarrkirche+St.+Petronilla+Wettringen" rel="noopener">Karte</a></figcaption></figure>
+      <figure class="kirche"><picture><source srcset="/img/st-michael-bilk.webp" type="image/webp"><img src="/img/st-michael-bilk.jpg" width="1600" height="1086" alt="Die Backsteinkirche St. Michael in Bilk mit hohem Glockenturm" loading="lazy"></picture><figcaption><strong>Kirche St. Michael</strong>Bilk · <a href="https://www.google.com/maps/search/?api=1&amp;query=St.+Michael+Bilk+Wettringen" rel="noopener">Karte</a></figcaption></figure>
+    </div>
+    <div class="orte">
+      <div class="ort"><h3><a href="/pfarrzentren/pfarrzentrum-st-petronilla/">Pfarrzentrum mit Bücherei und Juzi</a></h3><p>Werninghoker Straße 1 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Werninghoker+Stra%C3%9Fe+1+Wettringen" rel="noopener">Karte</a></p></div>
+      <div class="ort"><h3><a href="/pfarrzentren/franz-von-assisi-haus/">Franz-von-Assisi-Haus</a></h3><p>Bilk, mit Bücherei St. Michael · <a href="https://www.google.com/maps/search/?api=1&amp;query=Franz-von-Assisi-Haus+Bilk+Wettringen" rel="noopener">Karte</a></p></div>
+      <div class="ort"><h3>Pfarrhaus und Pfarrbüro</h3><p>Haverkamp 1, neben der Kita St. Martin · <a href="https://www.google.com/maps/search/?api=1&amp;query=Haverkamp+1+48493+Wettringen" rel="noopener">Karte</a></p></div>
+      <div class="ort"><h3>Marienheim</h3><p>Unter den Linden 12 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Marienheim+Wettringen+Unter+den+Linden+12" rel="noopener">Karte</a></p></div>
+      <div class="ort"><h3>Caritas-Elisabethstift</h3><p>Gnoiener Platz 4–8 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Caritas+Elisabethstift+Wettringen" rel="noopener">Karte</a></p></div>
+    </div>
+  </div>
+</section>

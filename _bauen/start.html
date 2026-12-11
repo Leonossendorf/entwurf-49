@@ -1,0 +1,280 @@
+<!-- Startbild -->
+<section class="held" aria-labelledby="titel">
+ <div class="innen held__in">
+  <div class="held__bild">
+    <picture>
+      <source srcset="/img/kirche-sued.webp" type="image/webp">
+      <img src="/img/kirche-sued.jpg" width="768" height="1024" alt="Die Pfarrkirche St. Petronilla aus Sandstein mit rotem Ziegeldach und grünem Kupferturm vor blauem Himmel" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="held__panel">
+    <p class="held__ort">Katholische Kirchengemeinde in Wettringen und Bilk</p>
+    <h1 id="titel"><span>St. Petronilla</span><span>Wettringen</span></h1>
+    <p class="held__satz">Gottesdienste, Neuigkeiten aus den Gruppen und alle Ansprechpartner, gut lesbar auf einen Blick.</p>
+    <div class="naechste" aria-live="polite">
+      <div class="naechste__kopf"><h2 class="naechste__titel">Die nächsten Gottesdienste</h2><span class="naechste__stand" id="naechste-stand"></span></div>
+      <ol id="naechste-liste">
+        <li><span class="naechste__tag">Samstag</span><span class="naechste__was"><span class="naechste__zeit">17:00</span>Vorabendmesse<span class="naechste__ort">Pfarrkirche St. Petronilla</span></span></li>
+        <li><span class="naechste__tag">Sonntag</span><span class="naechste__was"><span class="naechste__zeit">08:00</span>Heilige Messe<span class="naechste__ort">Pfarrkirche St. Petronilla</span></span></li>
+        <li><span class="naechste__tag">Sonntag</span><span class="naechste__was"><span class="naechste__zeit">09:30</span>Heilige Messe<span class="naechste__ort">St. Michael, Bilk</span></span></li>
+      </ol>
+    </div>
+    <div class="held__knoepfe">
+      <a class="knopf knopf--rot" href="#gottesdienste"><svg aria-hidden="true"><use href="#i-kalender"/></svg>Gottesdienstplan</a>
+      <a class="knopf knopf--hell" href="/livestream/"><svg aria-hidden="true"><use href="#i-play"/></svg>Livestream</a>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- Schnellzugang -->
+<nav class="wege" aria-label="Häufig gesucht">
+  <div class="innen wege__in">
+    <a class="weg weg--rot" href="/sakramente/"><svg aria-hidden="true"><use href="#i-taufe"/></svg><span>Taufe, Kommunion, Firmung</span></a>
+    <a class="weg weg--blau" href="/gruppen/"><svg aria-hidden="true"><use href="#i-leute"/></svg><span>Gruppen und Verbände</span></a>
+    <a class="weg weg--grau" href="/kitas/"><svg aria-hidden="true"><use href="#i-haus"/></svg><span>Kitas und Familienzentrum</span></a>
+    <a class="weg weg--rot" href="/downloads/"><svg aria-hidden="true"><use href="#i-datei"/></svg><span>Downloads und Pläne</span></a>
+  </div>
+</nav>
+
+<!-- Gottesdienste -->
+<section class="abschnitt abschnitt--flaeche" id="gottesdienste" aria-labelledby="gd-titel">
+  <div class="innen">
+    <div class="abschnitt__kopf einblenden">
+      <div>
+        <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>In St. Petronilla, St. Michael, im Marienheim und im Elisabethstift</p>
+        <h2 id="gd-titel">Gottesdienste</h2>
+      </div>
+      <p>Jede Woche die aktuelle Gottesdienstordnung, mit Ort und Zelebrant. Heutige Gottesdienste sind markiert.</p>
+    </div>
+    <div class="gd">
+      <div class="einblenden">
+        <div class="reiter" role="tablist" aria-label="Ansicht">
+          <button type="button" role="tab" id="tab-woche" aria-selected="true" aria-controls="plan-woche">Die nächsten 7 Tage</button>
+          <button type="button" role="tab" id="tab-regel" aria-selected="false" aria-controls="plan-regel" tabindex="-1">Regelmäßige Zeiten</button>
+        </div>
+        <ul class="chips" aria-label="Nach Kirche filtern" id="ort-filter">
+          <li><button class="chip" type="button" data-ort="alle" aria-pressed="true">Alle Orte</button></li>
+          <li><button class="chip" type="button" data-ort="petronilla" aria-pressed="false">Pfarrkirche St. Petronilla</button></li>
+          <li><button class="chip" type="button" data-ort="michael" aria-pressed="false">St. Michael, Bilk</button></li>
+          <li><button class="chip" type="button" data-ort="marienheim" aria-pressed="false">Marienheim</button></li>
+          <li><button class="chip" type="button" data-ort="elisabeth" aria-pressed="false">Elisabethstift</button></li>
+        </ul>
+        <div role="tabpanel" id="plan-woche" aria-labelledby="tab-woche">
+          <ul class="plan" id="plan-woche-liste"><li class="plan__leer">Der Plan wird geladen …</li></ul>
+          <p class="plan__hinweis" id="plan-stand"></p>
+        </div>
+        <div role="tabpanel" id="plan-regel" aria-labelledby="tab-regel" hidden>
+          <ul class="plan" id="plan-regel-liste"></ul>
+          <p class="plan__hinweis">Freitags ist nur am Herz-Jesu-Freitag (erster Freitag im Monat) Messe in Wettringen. An den anderen Freitagen sind Sie zur Messe in St. Anna in Neuenkirchen eingeladen.</p>
+        </div>
+      </div>
+      <aside class="seitenkasten einblenden" aria-label="Gut zu wissen">
+        <div class="kasten kasten--dunkel">
+          <h3><svg aria-hidden="true" style="color:#fff"><use href="#i-play"/></svg>Livestream am Sonntag</h3>
+          <p>Die Messe um 11 Uhr wird live aus der Pfarrkirche übertragen. Die Übertragung beginnt etwa fünf Minuten vorher.</p>
+          <p><a class="textlink" href="https://www.youtube.com/@st.petronillawettringen2017/live" rel="noopener">Zum Livestream</a></p>
+        </div>
+        <figure class="kasten kasten--bild"><picture><source srcset="/img/st-michael-bilk.webp" type="image/webp"><img src="/img/st-michael-bilk.jpg" width="1600" height="1086" alt="Die Backsteinkirche St. Michael in Bilk mit hohem Glockenturm" loading="lazy"></picture><figcaption><strong>St. Michael in Bilk</strong>Sonntags 9:30 Uhr heilige Messe, am ersten Mittwoch im Monat um 14:30 Uhr.</figcaption></figure>
+        <div class="kasten">
+          <h3><svg aria-hidden="true"><use href="#i-haus"/></svg>Kommunion zu Hause</h3>
+          <p>Am ersten Freitag im Monat bringen wir Kranken und Älteren die Kommunion nach Hause. Melden Sie sich gern im Pfarrbüro: <a href="tel:+4925571276">02557 1276</a>.</p>
+        </div>
+        <div class="kasten">
+          <h3><svg aria-hidden="true"><use href="#i-hostie"/></svg>Glutenfreie Hostien</h3>
+          <p>Wer an Zöliakie leidet, meldet sich bitte vor dem Gottesdienst in der Sakristei oder bei der Küsterin.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Neuigkeiten -->
+<section class="abschnitt" id="neues" aria-labelledby="neues-titel">
+  <div class="innen">
+    <div class="abschnitt__kopf einblenden">
+      <div>
+        <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>Aus dem Pfarrbüro und den Gruppen</p>
+        <h2 id="neues-titel">Neuigkeiten aus der Gemeinde</h2>
+      </div>
+      <p>Was gerade in St. Petronilla los ist, mit Terminen und Fotos.</p>
+    </div>
+    <div class="neues">
+      <div class="strom" id="strom">
+        <article class="beitrag beitrag--gross einblenden" style="--farbe:var(--rot)">
+          <div class="beitrag__bild beitrag__bild--stern" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 8l13 36h38l-31 22 12 37-32-23-32 23 12-37L9 44h38z" fill="#fff"/></svg></div>
+          <div class="beitrag__text">
+            <p class="beitrag__von"><i aria-hidden="true"></i><a href="/gruppen/sternsinger/">Sternsinger</a></p>
+            <h3><a href="/gruppen/sternsinger/">Sternsinger 2027: Königinnen und Könige gesucht</a></h3>
+            <p>Rund um den Jahreswechsel bringen die Sternsinger den Segen in die Häuser und sammeln für Kinder in aller Welt. Das Leitwort 2027: „Gutes Essen, starke Kinder“. Gesucht werden noch Kinder und erwachsene Begleiter.</p>
+            <p class="beitrag__termin"><svg aria-hidden="true"><use href="#i-kalender"/></svg>Aussendung: Dienstag, 5. Januar, 8:30 Uhr</p>
+          </div>
+        </article>
+        <article class="beitrag einblenden" style="--farbe:var(--rot)">
+          <div class="beitrag__bild"><picture><source srcset="/img/kirche-turm.webp" type="image/webp"><img src="/img/kirche-turm.jpg" width="1100" height="1589" alt="Turm der Pfarrkirche mit der Figur der heiligen Petronilla über dem Portal" loading="lazy" style="object-position:50% 20%"></picture></div>
+          <div class="beitrag__text">
+            <p class="beitrag__von"><i aria-hidden="true"></i>Pfarrbüro</p>
+            <h3><a href="/sakramente/erstkommunion/">Erstkommunion 2027</a></h3>
+            <p>Gefeiert wird am Sonntag, 2. Mai, und an Christi Himmelfahrt, 6. Mai 2027, in St. Petronilla. Die Vorbereitung hat begonnen.</p>
+            <p class="beitrag__termin"><svg aria-hidden="true"><use href="#i-kalender"/></svg>2. und 6. Mai 2027</p>
+          </div>
+        </article>
+        <article class="beitrag einblenden" style="--farbe:var(--blau-text)">
+          <div class="beitrag__text">
+            <p class="beitrag__von"><i aria-hidden="true"></i><a href="/gruppen/choere/">Projekt-Chor St. Petronilla</a></p>
+            <h3>Mitsingen im Projekt-Chor</h3>
+            <p>Der Projekt-Chor probt jede Woche im Pfarrzentrum und gestaltet besondere Gottesdienste mit. Wer Lust hat: einfach dazukommen.</p>
+            <p class="beitrag__termin"><svg aria-hidden="true"><use href="#i-uhr"/></svg>Jeden Mittwoch, 19:30 Uhr</p>
+          </div>
+        </article>
+        <article class="beitrag einblenden" style="--farbe:var(--grau)">
+          <div class="beitrag__text">
+            <p class="beitrag__von"><i aria-hidden="true"></i><a href="/gruppen/buecherei/">KÖB St. Petronilla</a></p>
+            <h3>Lesestart 1-2-3: Buchgeschenk für Dreijährige</h3>
+            <p>Das dritte Lesestart-Set mit Bilderbuch und Vorlesetipps gibt es kostenlos in unserer Bücherei im Pfarrzentrum, auch ohne Leserausweis.</p>
+            <p class="beitrag__termin"><svg aria-hidden="true"><use href="#i-uhr"/></svg>So 10–12, Mi 15–18, Do 17–19 Uhr</p>
+          </div>
+        </article>
+        <article class="beitrag einblenden" style="--farbe:var(--rot)">
+          <div class="beitrag__bild"><picture><source srcset="/img/indien-bibliothek.webp" type="image/webp"><img src="/img/indien-bibliothek.jpg" width="900" height="1599" alt="Pfarrer Ravi mit Lehrkräften und Kindern in der Schulbibliothek in Indien" loading="lazy" style="object-position:50% 30%"></picture></div>
+          <div class="beitrag__text">
+            <p class="beitrag__von"><i aria-hidden="true"></i><a href="/gruppen/indien/">Indien-Schulprojekt</a></p>
+            <h3>Pfarrer Ravi sendet Grüße aus Indien</h3>
+            <p>Fast allen der 70 Patenmädchen konnte er die Briefe aus Wettringen, Neuenkirchen, Rheine und Heiden persönlich übergeben. Jede Spende kommt zu hundert Prozent an.</p>
+            <p class="beitrag__termin"><svg aria-hidden="true"><use href="#i-telefon"/></svg>Patenschaft: <a href="tel:+4915738318663">01573 8318663</a></p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="selbst einblenden" aria-labelledby="selbst-titel">
+        <h3 id="selbst-titel">Neues aus Ihrer Gruppe?</h3>
+        <p>Schicken Sie Text, Termin und Fotos ans Pfarrbüro. Wir stellen sie hier und auf der Seite Ihrer Gruppe ein.</p>
+        <p>Viele Gruppen zeigen ihr Neuestes auch auf Instagram. Die Links stehen auf den Gruppenseiten.</p>
+        <a class="knopf" href="/ansprechpartner/?anliegen=Beitrag#nachricht"><svg aria-hidden="true"><use href="#i-mail"/></svg>Beitrag schicken</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Termine -->
+<section class="abschnitt abschnitt--rot" id="termine" aria-labelledby="termine-titel">
+  <div class="innen">
+    <div class="abschnitt__kopf einblenden">
+      <div>
+        <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>Termine aus der Gemeinde</p>
+        <h2 id="termine-titel">Was ansteht</h2>
+      </div>
+      <p>Mit einem Tipp landet jeder Termin im eigenen Kalender.</p>
+    </div>
+    <ul class="termine" id="termine-liste">
+      <li class="termin einblenden" data-start="2026-12-28T17:00" data-ende="2026-12-28T18:30" data-titel="Sternsinger: Vorbereitungstreffen" data-ort="Kirche St. Petronilla, danach Juzi, Wettringen">
+        <span class="termin__datum"><b>28</b><span>Dez.</span></span>
+        <h3>Sternsinger: Vorbereitung</h3><p>17 Uhr, Kirche, danach Juzi</p><button type="button">In meinen Kalender</button></li>
+      <li class="termin einblenden" data-start="2027-01-05T08:30" data-ende="2027-01-05T09:30" data-titel="Aussendungsgottesdienst der Sternsinger" data-ort="Pfarrkirche St. Petronilla, Wettringen">
+        <span class="termin__datum"><b>5</b><span>Jan.</span></span>
+        <h3>Aussendung der Sternsinger</h3><p>8:30 Uhr, Pfarrkirche</p><button type="button">In meinen Kalender</button></li>
+      <li class="termin einblenden" data-start="2027-01-11T17:00" data-ende="2027-01-11T18:00" data-titel="Sternsinger: Rückgabe der Kostüme" data-ort="Juzi, Werninghoker Straße 1, Wettringen">
+        <span class="termin__datum"><b>11</b><span>Jan.</span></span>
+        <h3>Sternsinger: Kostüme zurück</h3><p>17 Uhr, Juzi</p><button type="button">In meinen Kalender</button></li>
+      <li class="termin einblenden" data-start="2027-05-02T00:00" data-ende="2027-05-02T23:59" data-ganztags="1" data-titel="Erstkommunion in St. Petronilla" data-ort="Pfarrkirche St. Petronilla, Wettringen">
+        <span class="termin__datum"><b>2</b><span>Mai</span></span>
+        <h3>Erstkommunion</h3><p>Sonntag, 2. Mai 2027</p><button type="button">In meinen Kalender</button></li>
+      <li class="termin einblenden" data-start="2027-05-06T00:00" data-ende="2027-05-06T23:59" data-ganztags="1" data-titel="Erstkommunion an Christi Himmelfahrt" data-ort="Pfarrkirche St. Petronilla, Wettringen">
+        <span class="termin__datum"><b>6</b><span>Mai</span></span>
+        <h3>Erstkommunion</h3><p>Christi Himmelfahrt 2027</p><button type="button">In meinen Kalender</button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Gruppen -->
+<section class="abschnitt" id="gruppen" aria-labelledby="gruppen-titel">
+  <div class="innen">
+    <div class="abschnitt__kopf einblenden">
+      <div>
+        <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>Vom Kinderchor bis zum Seniorenstübchen</p>
+        <h2 id="gruppen-titel">Gruppen und Verbände</h2>
+      </div>
+      <p>Jede Gruppe hat ihre eigene Seite mit Terminen, Ansprechpartnern und dem Link zu Instagram.</p>
+    </div>
+    <div class="bildreihe einblenden">
+      <figure><picture><source srcset="/img/kleiderboerse.webp" type="image/webp"><img src="/img/kleiderboerse.jpg" width="1400" height="969" alt="Viele Besucher an Ständen mit Kinderkleidung auf dem Schulhof" loading="lazy"></picture><figcaption>Kinderkleiderbörse der kfd</figcaption></figure>
+      <figure><picture><source srcset="/img/kita-martin.webp" type="image/webp"><img src="/img/kita-martin.jpg" width="724" height="484" alt="Kita St. Martin mit Spielgelände im Herbst" loading="lazy"></picture><figcaption>Kita St. Martin</figcaption></figure>
+      <figure><picture><source srcset="/img/frauentreff.webp" type="image/webp"><img src="/img/frauentreff.jpg" width="600" height="400" alt="Gruppenbild des Internationalen Frauentreffs im Pfarrzentrum" loading="lazy"></picture><figcaption>Internationaler Frauentreff</figcaption></figure>
+    </div>
+    <div class="gruppen__raster">%%GRUPPEN%%</div>
+    <p class="mehrlink"><a class="knopf knopf--rot" href="/gruppen/">Alle Gruppen und Verbände<svg aria-hidden="true"><use href="#i-pfeil"/></svg></a></p>
+  </div>
+</section>
+
+<!-- Geschichte -->
+<section class="band" id="geschichte" aria-labelledby="geschichte-titel">
+  <div class="band__bild"><picture><source srcset="/img/kirche-nord.webp" type="image/webp"><img src="/img/kirche-nord.jpg" width="1600" height="1333" alt="Die Pfarrkirche St. Petronilla von Norden, mit Bäumen auf dem Kirchplatz" loading="lazy"></picture></div>
+  <div class="band__text einblenden">
+    <h2 id="geschichte-titel">Seit über 1.200 Jahren Kirche in Wettringen</h2>
+    <p>Die Geschichte der Pfarrkirche reicht zurück bis in die Zeit Karls des Großen. Die erste Kirche war Mittelpunkt eines großen Kirchspiels bis nach Burgsteinfurt und Borghorst. Die heutige große Kirche wurde 1862/63 gebaut.</p>
+    <ul class="band__zahlen">
+      <li><b>838</b><span>erste Erwähnung</span></li>
+      <li><b>1862/63</b><span>heutige Pfarrkirche</span></li>
+      <li><b>2</b><span>Kirchen: Wettringen und Bilk</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Anliegen -->
+<section class="abschnitt abschnitt--flaeche" id="anliegen" aria-labelledby="anliegen-titel">
+  <div class="innen">
+    <div class="abschnitt__kopf einblenden">
+      <div>
+        <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>Taufe, Hochzeit, Krankheit, Abschied</p>
+        <h2 id="anliegen-titel">Wenn Sie uns brauchen</h2>
+      </div>
+      <p>Schreiben Sie uns kurz, worum es geht. Das Pfarrbüro meldet sich bei Ihnen.</p>
+    </div>
+    <div class="anliegen">
+      <div class="anliegen__karte einblenden"><h3><svg aria-hidden="true"><use href="#i-taufe"/></svg>Taufe</h3><p>Wir taufen einzeln und in gemeinsamen Tauffeiern für mehrere Kinder.</p><a class="knopf knopf--hell" href="/sakramente/taufe/">Alles zur Taufe</a></div>
+      <div class="anliegen__karte einblenden"><h3><svg aria-hidden="true"><use href="#i-hostie"/></svg>Erstkommunion</h3><p>Gefeiert wird am 2. Mai und an Christi Himmelfahrt, 6. Mai 2027.</p><a class="knopf knopf--hell" href="/sakramente/erstkommunion/">Alles zur Erstkommunion</a></div>
+      <div class="anliegen__karte einblenden"><h3><svg aria-hidden="true"><use href="#i-firmung"/></svg>Firmung</h3><p>Eingeladen sind Jugendliche, die nach den Sommerferien die 10. Klasse besuchen.</p><a class="knopf knopf--hell" href="/sakramente/firmung/">Alles zur Firmung</a></div>
+      <div class="anliegen__karte einblenden"><h3><svg aria-hidden="true"><use href="#i-ringe"/></svg>Hochzeit</h3><p>Sie möchten in St. Petronilla oder St. Michael heiraten? Melden Sie sich früh.</p><a class="knopf knopf--hell" href="/ansprechpartner/?anliegen=Hochzeit#nachricht">Hochzeit anfragen</a></div>
+      <div class="anliegen__karte einblenden"><h3><svg aria-hidden="true"><use href="#i-haus"/></svg>Krankheit und Alter</h3><p>Am ersten Freitag im Monat bringen wir die Kommunion zu Kranken und Älteren nach Hause.</p><a class="knopf knopf--hell" href="/ansprechpartner/?anliegen=Krankenkommunion#nachricht">Besuch wünschen</a></div>
+      <div class="anliegen__karte einblenden"><h3><svg aria-hidden="true"><use href="#i-kerze"/></svg>Trauerfall</h3><p>Wir begleiten Sie. Ordnung und Gebühren des Friedhofs finden Sie unter <a href="/downloads/">Downloads</a>.</p><a class="knopf knopf--hell" href="/ansprechpartner/?anliegen=Trauerfall#nachricht">Pfarrbüro schreiben</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pfarrbüro -->
+<section class="abschnitt" id="kontakt" aria-labelledby="kontakt-titel">
+  <div class="innen">
+    <div class="abschnitt__kopf einblenden">
+      <div>
+        <p class="vorzeile"><svg aria-hidden="true"><use href="#i-welle"/></svg>Haverkamp 1, neben der Kita St. Martin</p>
+        <h2 id="kontakt-titel">Pfarrbüro und Seelsorge</h2>
+      </div>
+      <p><a class="textlink" href="/ansprechpartner/">Alle Ansprechpartner<svg aria-hidden="true" width="20" height="20"><use href="#i-pfeil"/></svg></a></p>
+    </div>
+    <div class="buero">
+      <div class="einblenden">
+        <p class="status" id="buero-status"><i aria-hidden="true"></i><span>Öffnungszeiten</span></p>
+        <dl class="zeiten" id="buero-zeiten">
+          <dt data-tag="1">Montag</dt><dd data-tag="1">9 bis 12 Uhr</dd>
+          <dt data-tag="3">Mittwoch</dt><dd data-tag="3">9 bis 12 Uhr</dd>
+          <dt data-tag="4">Donnerstag</dt><dd data-tag="4">15 bis 17 Uhr</dd>
+        </dl>
+        <p><strong>Pfarrsekretärin Maria Brünen</strong><br>Haverkamp 1, 48493 Wettringen<br>Telefon <a href="tel:+4925571276">02557 1276</a><br><a href="mailto:stpetronilla-wettringen@bistum-muenster.de">stpetronilla-wettringen@<wbr>bistum-muenster.de</a></p>
+        <a class="knopf knopf--rot" href="/ansprechpartner/#nachricht"><svg aria-hidden="true"><use href="#i-mail"/></svg>Nachricht schreiben</a>
+      </div>
+      <div class="einblenden" id="seelsorge">
+        <h3 class="versteckt">Seelsorger</h3>
+        <div class="leute">
+          <div class="person"><picture><source srcset="/img/schmedes.webp" type="image/webp"><img src="/img/schmedes.jpg" width="480" height="480" alt="Pfarrer Bernhard Schmedes" loading="lazy"></picture><div><h3>Pfarrer Bernhard Schmedes</h3><p>Leitender Pfarrer<br><a href="mailto:schmedes@bistum-muenster.de">schmedes@bistum-muenster.de</a></p></div></div>
+          <div class="person"><picture><source srcset="/img/joji.webp" type="image/webp"><img src="/img/joji.jpg" width="480" height="480" alt="Pater Joji" loading="lazy"></picture><div><h3>Pater Joji</h3><p>Kontakt über das Pfarrbüro</p></div></div>
+          <div class="person"><picture><source srcset="/img/maibaum.webp" type="image/webp"><img src="/img/maibaum.jpg" width="480" height="480" alt="Diakon Michael Maibaum" loading="lazy"></picture><div><h3>Diakon Michael Maibaum</h3><p><a href="tel:+491741774668">0174 1774668</a></p></div></div>
+          <div class="person"><span class="person__initialen" aria-hidden="true">BR</span><div><h3>Diakon Bernhard Rathmer</h3><p><a href="tel:+492557541">02557 541</a></p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="kirchen einblenden">
+      <figure class="kirche"><picture><source srcset="/img/ort.webp" type="image/webp"><img src="/img/ort.jpg" width="768" height="1024" alt="Die Pfarrkirche St. Petronilla im Ortsbild von Wettringen" loading="lazy"></picture><figcaption><strong>Pfarrkirche St. Petronilla</strong>Am Kirchplatz, Wettringen · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pfarrkirche+St.+Petronilla+Wettringen" rel="noopener">Karte</a></figcaption></figure>
+      <figure class="kirche"><picture><source srcset="/img/st-michael-bilk.webp" type="image/webp"><img src="/img/st-michael-bilk.jpg" width="1600" height="1086" alt="Die Backsteinkirche St. Michael in Bilk mit hohem Glockenturm" loading="lazy"></picture><figcaption><strong>Kirche St. Michael</strong>Bilk · <a href="https://www.google.com/maps/search/?api=1&amp;query=St.+Michael+Bilk+Wettringen" rel="noopener">Karte</a></figcaption></figure>
+    </div>
+  </div>
+</section>
