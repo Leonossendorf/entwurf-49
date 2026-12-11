@@ -9,7 +9,7 @@ import os, html
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
-V = '11'  # Version für CSS/JS, bei Änderungen hochzählen
+V = '12'  # Version für CSS/JS, bei Änderungen hochzählen
 LIVE = 'https://www.youtube.com/@st.petronillawettringen2017/live'
 TEL = '<a href="tel:+4925571276">02557 1276</a>'
 MAIL_BUERO = 'stpetronilla-wettringen@bistum-muenster.de'
