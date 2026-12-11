@@ -669,3 +669,7 @@ html.kontrast .schluss,html.kontrast .selbst{background:#000}
 @media (max-width:640px){.live{flex-wrap:nowrap;justify-content:space-between;text-align:left;font-size:15px;padding:8px 12px;gap:10px}.live__los{padding:4px 10px;font-size:14px}}
 .seitenkopf__welle{width:min(360px,34vw);right:-40px;bottom:-22px}
 @media (max-width:760px){.seitenkopf__welle{display:none}}
+.neues--voll{grid-template-columns:minmax(0,1fr)}
+.neues--voll .strom{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media (max-width:640px){.neues--voll .strom{grid-template-columns:minmax(0,1fr)}}

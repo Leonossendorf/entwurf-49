@@ -9,7 +9,7 @@ import os, html
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
-V = '12'  # Version für CSS/JS, bei Änderungen hochzählen
+V = '13'  # Version für CSS/JS, bei Änderungen hochzählen
 LIVE = 'https://www.youtube.com/@st.petronillawettringen2017/live'
 TEL = '<a href="tel:+4925571276">02557 1276</a>'
 MAIL_BUERO = 'stpetronilla-wettringen@bistum-muenster.de'
@@ -206,21 +206,21 @@ GRUPPEN = [
          kurz='Die offene Jugendeinrichtung im Ort, im Untergeschoss des Pfarrzentrums.',
          satz='Der Treffpunkt für Jugendliche mitten in Wettringen: die einzige offene Jugendeinrichtung im Ort.',
          text=['Das Juzi liegt zentral in der Ortsmitte an der Werninghoker Straße 1. Die Räume im Untergeschoss des Pfarrzentrums sind Treffpunkt für Jugendliche und die einzige offene Einrichtung dieser Art in Wettringen.',
-               'Hier treffen sich auch die Sternsinger zur Anmeldung und Vorbereitung. Was gerade los ist, zeigt das Juzi auf Instagram.'],
-         wo=PZ + ', Untergeschoss', kontakt='Katja Wüller, <a href="tel:+4915120233378">0151 20233378</a>',
-         insta='juzi_wettringen'),
+               'Hier treffen sich auch die Sternsinger zur Anmeldung und Vorbereitung.'],
+         wo=PZ + ', Untergeschoss', kontakt='Katja Wüller, <a href="tel:+4915120233378">0151 20233378</a>'),
     dict(slug='kljb', name='KLJB Wettringen', kat='jugend',
          kurz='Rund 160 Jugendliche und junge Erwachsene ab 16 Jahren in der Katholischen Landjugendbewegung.',
          satz='Die Katholische Landjugendbewegung: rund 160 Jugendliche und junge Erwachsene ab 16 Jahren.',
          text=['Zum Jahr der KLJB Wettringen gehören Jugendkreuzweg und Wallfahrt, dazu kommt die Partnerschaft mit dem Caritas-Elisabethstift.'],
          kontakt='<a href="mailto:kljb-wettringen@gmx.de">kljb-wettringen@gmx.de</a>',
-         insta='kljb_wettringen', web=('landjugend-wettringen.de', 'https://landjugend-wettringen.de/')),
+         insta='kljb_wettringen', web=('kljb-wettringen.de', 'https://kljb-wettringen.de/')),
     dict(slug='pfadfinder', name='Pfadfinder Wettringen', kat='jugend',
          kurz='Wöchentliche Gruppenstunde ab der vierten Klasse, Höhepunkt ist das zweiwöchige Sommerlager.',
          satz='Gruppenstunden jede Woche, Aktionen das ganze Jahr und als Höhepunkt das Sommerlager.',
          text=['Bei den Pfadfindern gibt es jede Woche eine Gruppenstunde. Aufgenommen werden Kinder ab der vierten Klasse.',
-               'Jährliches Highlight ist das zweiwöchige Sommerlager. Dazu kommen übers Jahr viele große und kleine Aktionen, etwa eine Kanutour bei der Ferienspaßaktion, die Weihnachtsbaumaktion, der Nikolausmarkt und die Osteraktion.'],
-         kontakt='Vorsitz: Malte Bußmann und Marc-Ole Treuenberg',
+               'Jährliches Highlight ist das zweiwöchige Sommerlager. Dazu kommen übers Jahr viele große und kleine Aktionen, etwa eine Kanutour bei der Ferienspaßaktion, die Weihnachtsbaumaktion, der Nikolausmarkt und die Osteraktion.',
+               'Das Sommerlager 2027 ist vom 16. bis 27. August.'],
+         kontakt='1. Vorsitzende Ina Viering, 2. Vorsitzender Marc-Ole Treuenberg<br><a href="mailto:pfadfinder.wettringen@gmail.com">pfadfinder.wettringen@gmail.com</a>',
          insta='pfadfinder_wettringen', web=('pfadfinder-wettringen.de', 'https://www.pfadfinder-wettringen.de/')),
     dict(slug='weiter', name='#weiter', kat='jugend',
          kurz='Einmal im Monat eine Aktion für Jugendliche ab 15, organisiert von Jugendlichen aus St. Dionysius Rheine.',
@@ -255,12 +255,10 @@ GRUPPEN = [
          kurz='Einige tausend Bücher, Hörbücher, Spiele und DVDs, betreut von 17 Ehrenamtlichen.',
          satz='Bücher, Hörbücher, Spiele, Zeitschriften und DVDs für alle Altersgruppen, mitten im Pfarrzentrum.',
          text=['Der Bestand umfasst einige tausend Medien: Bücher für Kinder, Jugendliche und Erwachsene, Kinder-CDs, Hörbücher, Spiele, Zeitschriften und DVDs. Siebzehn Ehrenamtliche betreuen die Bücherei.',
-               'Im Online-Katalog des Bistums können Sie vorab schauen, ob Ihr Wunschmedium da ist. Mit Leserausweis können Sie dort auch Ihr Konto einsehen, Medien verlängern und vorbestellen. Als Passwort dient Ihr Geburtsdatum (TT.MM.JJJJ).',
                'Für Dreijährige gibt es kostenlos das Lesestart-Set mit Bilderbuch und Vorlesetipps, auch ohne Leserausweis. Wer das Team verstärken möchte, spricht die Mitarbeiterinnen gern an.'],
          wann='Sonntag 10 bis 12 Uhr<br>Mittwoch 15 bis 18 Uhr<br>Donnerstag 17 bis 19 Uhr', wo=PZ,
-         kontakt='<a href="tel:+4925574169500">02557 4169500</a> (während der Öffnungszeiten)',
-         insta='buecherei_wettringen', fb='https://www.facebook.com/buechereiwettringen/',
-         web=('Online-Katalog (WebOPAC)', 'http://webopac.bistum-muenster.de/wettringen')),
+         kontakt='<a href="tel:+4925574169500">02557 4169500</a> (während der Öffnungszeiten)<br><a href="mailto:buecherei-wettringen@bistum-muenster.de">buecherei-wettringen@bistum-muenster.de</a>',
+         insta='buecherei_wettringen', fb='https://www.facebook.com/buechereiwettringen/'),
     dict(slug='choere', name='Chöre und Singgruppen', kat='musik kinder',
          kurz='Petronillachor, Projekt-Chor, Singschar und die Michaelspatzen in Bilk.',
          satz='Vier Chöre für Kinder und Erwachsene. Wer Freude am Singen hat, kommt einfach zur Probe.',
@@ -289,6 +287,7 @@ GRUPPEN = [
          satz='Ein Gruß der Gemeinde in schweren Tagen.',
          text=['Der Trauerbesuchskreis besteht aus mehreren Gemeindemitgliedern. Etwa sechs Wochen nach einem Trauerfall bieten sie den Angehörigen einen Besuch an. Dabei überreichen sie einen kleinen Bronzeengel als Gruß der Kirchengemeinde.',
                'Eine regelmäßige professionelle Trauerbegleitung bietet der Kreis nicht an, er kann aber bei Bedarf auf Hilfsangebote hinweisen.'],
+         schluss=('Einen Besuch wünschen?', 'Melden Sie sich im Pfarrbüro, der Trauerbesuchskreis kommt gern zu Ihnen.'),
          kontakt='Gisela Fernströning, <a href="tel:+4925571888">02557 1888</a><br>Ingrid Lohaus, <a href="tel:+4925571852">02557 1852</a>'),
     dict(slug='taufbegleitkreis', name='Taufbegleitkreis', kat='kinder',
          kurz='Begleitet Tauffamilien und pflanzt jedes Jahr einen Taufbaum für die Täuflinge.',
@@ -296,20 +295,20 @@ GRUPPEN = [
          text=['Jedes Jahr pflanzt der Taufbegleitkreis einen Obstbaum zwischen der Kita St. Martin und dem Pastorat am Haverkamp. Eingeladen sind alle Kinder, die im Vorjahr getauft wurden, mit ihren Eltern. Der Baum wird gesegnet und bekommt eine Plakette, die Kinder dürfen ihn besuchen, gießen und das Obst ernten.',
                'Danach lädt der Kreis die Familien zu Kaffee und Kuchen ins Pfarrzentrum ein. Alles zur Taufe selbst steht auf der Seite <a href="/sakramente/taufe/">Taufe</a>.'],
          kontakt='Über das Pfarrbüro, ' + TEL),
-    dict(slug='st-kizito', name='Partnergemeinde St. Kizito, Ghana', kat='welt',
+    dict(slug='st-kizito', schluss=('Helfen Sie mit', 'Jede Spende kommt an. Fragen beantworten wir Ihnen gern.'), name='Partnergemeinde St. Kizito, Ghana', kat='welt',
          kurz='Der Ghanakreis unterstützt Schulen, Kindergärten und Brunnen in Kpandai und den Außengemeinden.',
          satz='Seit vielen Jahren verbunden mit der Gemeinde St. Kizito in Kpandai im Norden Ghanas.',
          text=['Der Ghanakreis St. Kizito hält die Partnerschaft mit der Gemeinde in Kpandai lebendig. Mit Spenden aus Wettringen und Hilfe des Landes NRW wurden in den Außengemeinden ein Kindergarten und Grundschulen gebaut, in Nawuri und Baduri neue Brunnen gebohrt. Zuletzt konnten Spielgeräte für den Kindergarten in Wiae und die Grundschulen in Buya und Balai angeschafft werden.',
                '<h2>Spenden</h2><p>Wer die Projekte unterstützen möchte, spendet an die Bistumskasse Münster, IBAN DE29 4006 0265 0002 0001 00, Verwendungszweck: 8.9430.39270/UK48 Projekt St. Kizito/Ghana. Für eine Spendenquittung bitte Name und Adresse im Verwendungszweck angeben.</p>'],
          kontakt='Über das Pfarrbüro, ' + TEL),
-    dict(slug='kalembe', name='Mädchenschule Kalembe, Kongo', kat='welt',
+    dict(slug='kalembe', schluss=('Helfen Sie mit', 'Jede Spende kommt an. Fragen beantworten wir Ihnen gern.'), name='Mädchenschule Kalembe, Kongo', kat='welt',
          kurz='Grund- und Berufsschule für Mädchen und junge Mütter, getragen von Spenden aus Wettringen.',
          satz='Eine Schule für Mädchen und junge Mütter in der Demokratischen Republik Kongo, getragen aus Wettringen.',
          text=['In Kalembe, einem kleinen Dorf in der Demokratischen Republik Kongo, wurde 2016 eine Grund- und Berufsschule für Mädchen und junge Frauen eröffnet: die „École St. Petronilla de Dubie“.',
                'Möglich wurde sie durch die Kirchengemeinde, die Kolpingsfamilie und viele Spenderinnen und Spender aus Wettringen. Im Kongo gehen viele Mädchen nicht zur Schule und bekommen sehr jung selbst Kinder. Bildung verändert hier ein ganzes Leben. Dafür setzt sich der Förderverein Mädchenschule St. Petronilla in Kalembe ein.'],
          kontakt='Förderverein, <a href="tel:+4925577077">02557 7077</a><br><a href="mailto:Maedchenschule-Kalembe@gmx.de">Maedchenschule-Kalembe@gmx.de</a>',
          web=('kalembe.de', 'https://www.kalembe.de/')),
-    dict(slug='indien', name='Indien-Schulprojekt', kat='welt',
+    dict(slug='indien', schluss=('Pate werden', 'Eine Patenschaft schenkt einem Mädchen in Indien den Schulbesuch. Pfarrer Ravi erzählt Ihnen gern mehr.'), name='Indien-Schulprojekt', kat='welt',
          kurz='Patenschaften für Mädchen und Hilfe für Schulen in der Heimat von Pfarrer Ravi.',
          satz='Patenschaften für Mädchen und Hilfe für Schulen in der Heimat von Pfarrer Ravi.',
          text=['Pfarrer Ravi betreut ein Schulprojekt in seiner Heimat in Indien. Rund 70 Mädchen haben Patinnen und Paten aus Wettringen, Neuenkirchen, Rheine und Heiden. Bei seinem letzten Besuch konnte er fast allen die Briefe persönlich übergeben.',
@@ -348,7 +347,7 @@ def gruppen_seite(g):
     insta_kasten = ''
     if g.get('insta'):
         insta_kasten = ('<div class="insta"><svg aria-hidden="true"><use href="#i-insta"/></svg><div><h2>Aktuelles auf Instagram</h2>'
-                        '<p>Fotos und Neuigkeiten zeigt die Gruppe auf Instagram. Ausgewählte Beiträge erscheinen auch hier und unter <a href="/#neues">Neuigkeiten</a>.</p>'
+                        '<p>Fotos, Termine und Neuigkeiten der Gruppe gibt es auf Instagram.</p>'
                         '<a class="textlink" href="https://www.instagram.com/%s/" rel="noopener">@%s öffnen<svg aria-hidden="true"><use href="#i-pfeil"/></svg></a></div></div>') % (g['insta'], g['insta'])
     andere = [x for x in GRUPPEN if x is not g and set(x['kat'].split()) & set(kats)][:6]
     inhalt = kopf(g['name'], e(g['satz']), KAT[kats[0]][1], ('/gruppen/', 'Gruppen und Verbände'), knoepfe)
@@ -361,16 +360,21 @@ def gruppen_seite(g):
 ''' % (textseite(g['text']), insta_kasten, seiten,
        fakten([('Wann', g.get('wann', '')), ('Wo', g.get('wo', '')), ('Kontakt', g.get('kontakt', '')), ('Im Netz', ' · '.join(links))]),
        e(KAT[kats[0]][0]), ''.join(gruppen_karte(x) for x in andere))
-    inhalt += schluss('Neues aus der Gruppe?',
-                      'Schicken Sie Text und Fotos ans Pfarrbüro. Wir stellen Termine und Beiträge hier und auf der Startseite ein.',
-                      'Ans Pfarrbüro schreiben', '/ansprechpartner/?anliegen=Beitrag#nachricht')
+    wort, satz = g.get('schluss', ('Lust mitzumachen?', 'Kommen Sie einfach vorbei oder melden Sie sich. Neue Gesichter sind immer willkommen.'))
+    if g.get('insta'):
+        ziel = ('Zu Instagram', 'https://www.instagram.com/%s/' % g['insta'])
+    elif g.get('web'):
+        ziel = ('Zu ' + g['web'][0], g['web'][1])
+    else:
+        ziel = ('Pfarrbüro anrufen: 02557 1276', 'tel:+4925571276')
+    inhalt += schluss(wort, satz, ziel[0], ziel[1])
     return inhalt
 
 
 def gruppen_uebersicht():
     chips = '<li><button class="chip" type="button" data-kat="alle" aria-pressed="true">Alle</button></li>' + ''.join(
         '<li><button class="chip" type="button" data-kat="%s" aria-pressed="false">%s</button></li>' % (k, e(v[0])) for k, v in KAT.items())
-    inhalt = kopf('Gruppen und Verbände', 'Vom Kinderchor bis zum Seniorenstübchen: In St. Petronilla ist für jede und jeden etwas dabei. Jede Gruppe hat ihre eigene Seite, viele zeigen ihr Neuestes auf Instagram.', 'rot')
+    inhalt = kopf('Gruppen und Verbände', 'Vom Kinderchor bis zum Seniorenstübchen: In St. Petronilla ist für jede und jeden etwas dabei.', 'rot')
     inhalt += '''
 <section class="abschnitt abschnitt--eng">
   <div class="innen">
@@ -392,7 +396,7 @@ def gruppen_uebersicht():
                  bild('kita-martin', 'Kita St. Martin mit Spielgelände im Herbst', 724, 484),
                  bild('frauentreff', 'Gruppenbild des Internationalen Frauentreffs im Pfarrzentrum', 600, 400),
                  chips, ''.join(gruppen_karte(g) for g in GRUPPEN))
-    inhalt += schluss('Ihre Gruppe fehlt?', 'Melden Sie sich im Pfarrbüro. Jede Gruppe der Gemeinde bekommt hier eine eigene Seite, mit Terminen, Ansprechpartnern und Link zu Instagram.', 'Gruppe melden', '/ansprechpartner/?anliegen=Beitrag#nachricht')
+    inhalt += schluss('Die passende Gruppe gesucht?', 'Das Pfarrbüro hilft Ihnen gern weiter und stellt den Kontakt her.', 'Pfarrbüro anrufen: 02557 1276', 'tel:+4925571276')
     return inhalt
 
 
