@@ -9,7 +9,7 @@ import os, html
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
-V = '14'  # Version für CSS/JS, bei Änderungen hochzählen
+V = '17'  # Version für CSS/JS, bei Änderungen hochzählen
 LIVE = 'https://www.youtube.com/@st.petronillawettringen2017/live'
 TEL = '<a href="tel:+4925571276">02557 1276</a>'
 MAIL_BUERO = 'stpetronilla-wettringen@bistum-muenster.de'
@@ -27,10 +27,10 @@ def lies(name):
 SYMBOLE = lies('symbole.svg')
 
 MENUE = [
-    ('Gottesdienste', [('Gottesdienstplan', '/#gottesdienste'), ('Livestream', LIVE), ('Termine', '/#termine')]),
+    ('Gottesdienste', [('Gottesdienstplan', '/#gottesdienste'), ('Livestream', LIVE), ('Termine', '/#termine'), ('Messintention bestellen', '/#downloads')]),
     ('Sakramente', [('Taufe', '/#taufe'), ('Erstkommunion', '/#erstkommunion'), ('Firmung', '/#firmung'), ('Hochzeit, Krankheit, Trauer', '/#anliegen')]),
-    ('Gruppen und Verbände', [('Alle Gruppen', '/#gruppen'), ('Messdiener', '/#g-messdiener'), ('Sternsinger', '/#g-sternsinger'), ('Jugendzentrum Juzi', '/#g-juzi'), ('Chöre', '/#g-choere')]),
-    ('Gemeindeleben', [('Neuigkeiten', '/#neues'), ('Kitas und Familienzentrum', '/#einrichtungen'), ('Geschichte', '/#geschichte'), ('Downloads', '/#downloads')]),
+    ('Gruppen und Verbände', [('Alle Gruppen', '/#gruppen'), ('Messdiener', '/messdiener/'), ('Sternsinger', '/sternsinger/'), ('Jugendzentrum Juzi', '/juzi/'), ('Chöre', '/#g-choere')]),
+    ('Gemeindeleben', [('Neuigkeiten', '/#neues'), ('Kitas und Familienzentrum', '/#einrichtungen'), ('Geschichte', '/#geschichte'), ('Downloads und Formulare', '/#downloads')]),
     ('Pfarrzentren', [('Pfarrzentrum St. Petronilla', '/#pfarrzentrum'), ('Franz-von-Assisi-Haus, Bilk', '/#franz-von-assisi-haus')]),
     ('Ansprechpartner', [('Pfarrbüro', '/#kontakt'), ('Seelsorger', '/#seelsorge'), ('Nachricht schreiben', '/#nachricht'), ('Kirchen und Orte', '/#orte')]),
 ]
@@ -66,7 +66,7 @@ def seite(titel, beschreibung, inhalt, start=False):
 
 %(sym)s
 
-<a class="live" id="live-leiste" href="%(live)s" rel="noopener" hidden><span class="live__punkt" aria-hidden="true"></span><span class="live__text" id="live-text">Livestream</span><span class="live__los">Zum Livestream<svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></a>
+<a class="live" id="live-leiste" href="%(live)s" rel="noopener" hidden><span class="live__punkt" aria-hidden="true"></span><span class="live__text" id="live-text">Livestream</span><span class="live__los"><span class="live__wort">Zum Livestream</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></a>
 
 <header class="kopf" id="kopf">
   <div class="innen kopf__in">
@@ -77,6 +77,7 @@ def seite(titel, beschreibung, inhalt, start=False):
     </a>
     <nav class="kopf__aktionen" aria-label="Schnellzugriff">
       <a class="kopflink kopflink--breit" href="/#gottesdienste">Gottesdienste</a>
+      <a class="kopflink kopflink--breit" href="/#downloads">Downloads</a>
       <a class="kopflink kopflink--tel" href="tel:+4925571276" aria-label="Pfarrbüro anrufen: 02557 1276"><svg aria-hidden="true"><use href="#i-telefon"/></svg><span>02557 1276</span></a>
       <button class="kopfrund" type="button" id="a11y-knopf" aria-expanded="false" aria-controls="a11y-feld" aria-label="Barrierefreiheit" title="Barrierefreiheit"><svg aria-hidden="true"><use href="#i-a11y"/></svg></button>
       <button class="kopflink kopflink--menue" type="button" id="menue-knopf" aria-expanded="false" aria-controls="menue-feld"><svg aria-hidden="true"><use href="#i-menue"/></svg><span>Menü</span></button>
@@ -115,7 +116,7 @@ def seite(titel, beschreibung, inhalt, start=False):
         <svg viewBox="10 0 830 594" aria-hidden="true"><use href="#logo"/></svg>
         <p><strong>Katholische Kirchengemeinde St. Petronilla</strong><br>Haverkamp 1, 48493 Wettringen<br><a href="tel:+4925571276">02557 1276</a> · <a href="mailto:%(mail)s">E-Mail</a></p>
       </div>
-      <div><h2>Gottesdienste</h2><ul><li><a href="/#gottesdienste">Gottesdienstplan</a></li><li><a href="%(live)s">Livestream</a></li><li><a href="/#downloads">Downloads</a></li><li><a href="/#anliegen">Sakramente</a></li></ul></div>
+      <div><h2>Gottesdienste</h2><ul><li><a href="/#gottesdienste">Gottesdienstplan</a></li><li><a href="%(live)s">Livestream</a></li><li><a href="/#downloads">Downloads und Formulare</a></li><li><a href="/#anliegen">Sakramente</a></li></ul></div>
       <div><h2>Gemeinde</h2><ul><li><a href="/#gruppen">Gruppen und Verbände</a></li><li><a href="/#einrichtungen">Kitas und Familienzentrum</a></li><li><a href="/#pfarrzentrum">Pfarrzentren</a></li><li><a href="/#kontakt">Ansprechpartner</a></li></ul></div>
       <div><h2>Rechtliches</h2><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="/barrierefreiheit.html">Erklärung zur Barrierefreiheit</a></li><li><a href="https://www.bistum-muenster.de" rel="noopener">Bistum Münster</a></li></ul></div>
     </div>
@@ -157,8 +158,8 @@ def knopf(text, url, symbol='i-pfeil', art=''):
 
 # ---------------------------------------------------------------- Gruppen
 # kat: kinder, jugend, erwachsene, musik, senioren, welt
-# insta/fb/web: Links der Gruppe. Eigene Unterseiten gibt es noch nicht
-# (fertige Fassung vom 11.12.2026: git-Tag unterseiten-stand-2026-12-11).
+# insta/fb/web: direkte Links der Gruppe. seite: eigene Unterseite, bisher nur Messdiener, Sternsinger, Juzi
+# (Entwürfe für alle anderen: git-Tag unterseiten-stand-2026-12-11).
 KAT = {'kinder': ('Kinder und Familien', 'blau'), 'jugend': ('Jugend', 'rot'), 'erwachsene': ('Erwachsene', 'grau'),
        'musik': ('Musik', 'blau'), 'senioren': ('Senioren und Hilfe', 'grau'), 'welt': ('Weltkirche', 'rot')}
 
@@ -169,19 +170,23 @@ GRUPPEN = [
          kurz='Dienst am Altar, Gruppenstunden, Himmelfahrtslager und viele Aktionen übers Jahr.',
          kontakt='<a href="mailto:messdienerwettringen@gmail.com">messdienerwettringen@gmail.com</a>',
          insta='messdienerwettringen',
-         fb='https://www.facebook.com/MessdienerWettringen/'),
+         fb='https://www.facebook.com/MessdienerWettringen/',
+         seite='/messdiener/'),
     dict(slug='sternsinger',
          name='Sternsinger',
          kat='kinder jugend',
          kurz='Rund um den Jahreswechsel bringen Kinder den Segen in die Häuser und sammeln für Kinder in aller Welt.',
          kontakt='Judith Berger, <a href="tel:+491705843275">0170 5843275</a> · <a href="mailto:sternsinger.wettringen@web.de">sternsinger.wettringen@web.de</a>',
-         web=('Unterlagen 2027', '#downloads')),
+         web=('sternsinger.de', 'https://www.sternsinger.de'),
+         seite='/sternsinger/'),
     dict(slug='juzi',
          name='Jugendzentrum Juzi',
          kat='jugend',
          kurz='Die offene Jugendeinrichtung im Ort, im Untergeschoss des Pfarrzentrums.',
-         wann='Pfarrzentrum, Werninghoker Straße 1, Untergeschoss',
-         kontakt='Katja Wüller, <a href="tel:+4915120233378">0151 20233378</a>'),
+         wann='Mo bis Mi 14:30 bis 19 Uhr, Do 16:30 bis 21 Uhr<br>Werninghoker Straße 1, Untergeschoss des Pfarrzentrums',
+         kontakt='Katja Wüller, <a href="tel:+4915120233378">0151 20233378</a>',
+         seite='/juzi/',
+         insta='juzi_wettringen'),
     dict(slug='kljb',
          name='KLJB Wettringen',
          kat='jugend',
@@ -195,7 +200,8 @@ GRUPPEN = [
          kurz='Wöchentliche Gruppenstunde ab der vierten Klasse, Höhepunkt ist das zweiwöchige Sommerlager.',
          kontakt='1. Vorsitzende Ina Viering, 2. Vorsitzender Marc-Ole Treuenberg · <a href="mailto:pfadfinder.wettringen@gmail.com">pfadfinder.wettringen@gmail.com</a>',
          insta='pfadfinder_wettringen',
-         web=('pfadfinder-wettringen.de', 'https://www.pfadfinder-wettringen.de/')),
+         web=('pfadfinder-wettringen.de', 'https://www.pfadfinder-wettringen.de/'),
+         fb='https://www.facebook.com/people/Pfadfinder-Wettringen/100064772704473/'),
     dict(slug='weiter',
          name='#weiter',
          kat='jugend',
@@ -216,7 +222,8 @@ GRUPPEN = [
          name='Kolpingsfamilie Wettringen',
          kat='erwachsene',
          kurz='Gemeinschaft, Bildung und Engagement vor Ort.',
-         web=('Seite der Kolpingsfamilie', 'https://vor-ort.kolping.de/kolpingsfamilie-wettringen/')),
+         web=('Seite der Kolpingsfamilie', 'https://vor-ort.kolping.de/kolpingsfamilie-wettringen/'),
+         kontakt='Ingrid Hermes, <a href="tel:+4925571741">02557 1741</a>'),
     dict(slug='frauentreff',
          name='Internationaler Frauentreff',
          kat='erwachsene',
@@ -286,6 +293,8 @@ GRUPPEN = [
 def gruppen_karte(g):
     farbe = KAT[g['kat'].split()[0]][1]
     links = ''
+    if g.get('seite'):
+        links += '<a class="glink glink--seite" href="%s">Zur Seite<span class="versteckt"> %s</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></a>' % (g['seite'], e(g['name']))
     if g.get('insta'):
         links += '<a class="glink glink--insta" href="https://www.instagram.com/%s/" rel="noopener" aria-label="%s auf Instagram"><svg aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a>' % (g['insta'], e(g['name']))
     if g.get('fb'):
@@ -300,24 +309,31 @@ def gruppen_karte(g):
                '<p class="gruppe__links">%s</p>' % links if links else ''))
 
 
+def insta_leiste():
+    return ''.join('<li><a href="https://www.instagram.com/%s/" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg><span><strong>%s</strong>@%s</span></a></li>'
+                   % (g['insta'], e(g['name'].replace(' Wettringen', '').replace('Bücherei KÖB St. Petronilla', 'Bücherei').replace('Jugendzentrum ', '')), g['insta']) for g in GRUPPEN if g.get('insta'))
+
+
 def filter_chips():
     return '<li><button class="chip" type="button" data-kat="alle" aria-pressed="true">Alle</button></li>' + ''.join(
         '<li><button class="chip" type="button" data-kat="%s" aria-pressed="false">%s</button></li>' % (k, e(v[0])) for k, v in KAT.items())
 
 
 DATEIEN = [
-    ('Sternsinger 2027: Termine und Checkliste', '2027Termine.pdf'),
-    ('Sternsinger 2027: Anmeldung', '2027Anmeldung.pdf'),
-    ('Sternsinger 2027: Brief an die Eltern', '2027Eltern.pdf'),
-    ('Sternsinger 2027: Segenstext', '2027SegenstextHausbesuch.pdf'),
-    ('Friedhofsordnung', 'Friedhofsordnung-St.-Petronilla.pdf'),
-    ('Gebührenordnung des Friedhofs', 'Gebuehrenordnung-St.-Petronilla.pdf'),
+    ('Messe', [('Messintention bestellen', 'Messintention-bestellen.pdf', 'zum Ausfüllen')]),
+    ('Sternsinger 2027', [('Termine und Checkliste', '2027Termine.pdf', ''), ('Anmeldung und Einverständnis', '2027Anmeldung.pdf', ''),
+                          ('Brief an die Eltern', '2027Eltern.pdf', ''), ('Segenstext für den Hausbesuch', '2027SegenstextHausbesuch.pdf', '')]),
+    ('Friedhof', [('Friedhofsordnung', 'Friedhofsordnung-St.-Petronilla.pdf', ''), ('Gebührenordnung', 'Gebuehrenordnung-St.-Petronilla.pdf', '')]),
 ]
 
 
-def dateien_html():
+def dateien_liste(liste):
     return '<ul class="dateien">' + ''.join(
-        '<li><a href="/downloads/%s"><svg aria-hidden="true"><use href="#i-datei"/></svg>%s<small>PDF</small></a></li>' % (d, e(t)) for t, d in DATEIEN) + '</ul>'
+        '<li><a href="/downloads/%s"><svg aria-hidden="true"><use href="#i-datei"/></svg>%s<small>PDF%s</small></a></li>' % (d, e(t), ', ' + z if z else '') for t, d, z in liste) + '</ul>'
+
+
+def dateien_html():
+    return ''.join('<div class="dl"><h3>%s</h3>%s</div>' % (e(t), dateien_liste(l)) for t, l in DATEIEN)
 
 
 # ---------------------------------------------------------------- Seiten neben der Startseite
@@ -328,19 +344,24 @@ SEITEN = {
                          kopf('Datenschutz', 'Datenschutzerklärung nach dem Gesetz über den Kirchlichen Datenschutz (KDG).', 'grau') + lies('datenschutz.html')),
     'barrierefreiheit.html': ('Erklärung zur Barrierefreiheit', 'Wie barrierefrei diese Website ist und wie Sie uns Barrieren melden können.',
                               kopf('Erklärung zur Barrierefreiheit', 'Wie barrierefrei diese Website ist und wie Sie uns Barrieren melden können.', 'grau') + lies('barrierefreiheit.html')),
+    'messdiener/index.html': ('Messdiener', 'Messdiener Wettringen: Dienst am Altar, Himmelfahrtslager und Aktionen das ganze Jahr.', lies('messdiener.html')),
+    'sternsinger/index.html': ('Sternsinger', 'Sternsinger in Wettringen: Termine, Anmeldung und Unterlagen zur Aktion 2027.',
+                               lies('sternsinger.html').replace('%%DATEIEN%%', dateien_liste(DATEIEN[1][1]))),
+    'juzi/index.html': ('Jugendzentrum Juzi', 'Juzi Wettringen: offener Treff für Kinder und Jugendliche, Öffnungszeiten und Kontakt.', lies('juzi.html')),
     '404.html': ('Seite nicht gefunden', 'Diese Seite gibt es nicht.',
                  kopf('Diese Seite gibt es nicht', 'Alles Wichtige finden Sie auf der Startseite.', 'grau', None, knopf('Zur Startseite', '/', 'i-pfeil', 'knopf--rot'))),
 }
 
 
 def schreibe(pfad, text):
+    os.makedirs(os.path.dirname(os.path.join(REPO, pfad)), exist_ok=True)
     with open(os.path.join(REPO, pfad), 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
 
 
 def main():
     start = lies('start.html')
-    for marke, inhalt in (('%%ANSPRECHPARTNER%%', lies('ansprechpartner.html')), ('%%CHIPS%%', filter_chips()),
+    for marke, inhalt in (('%%ANSPRECHPARTNER%%', lies('ansprechpartner.html')), ('%%CHIPS%%', filter_chips()), ('%%INSTA%%', insta_leiste()),
                           ('%%GRUPPEN%%', ''.join(gruppen_karte(g) for g in GRUPPEN)), ('%%DATEIEN%%', dateien_html())):
         assert marke in start, marke
         start = start.replace(marke, inhalt)

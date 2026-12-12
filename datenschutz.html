@@ -10,7 +10,7 @@
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=14">
+<link rel="stylesheet" href="/css/site.css?v=17">
 <script>try{var a=JSON.parse(localStorage.getItem('stp-a11y')||'{}'),c=document.documentElement.classList;for(var k in a){if(a[k])c.add(k)}}catch(e){}</script>
 </head>
 <body>
@@ -59,7 +59,7 @@
   <symbol id="i-leute" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="13" r="5"/><circle cx="27" cy="15" r="4"/><path d="M5 33c0-6 4-10 9-10s9 4 9 10M22 25c1.5-1.3 3-2 5-2 4.5 0 8 3.6 8 9"/></g></symbol>
 </svg>
 
-<a class="live" id="live-leiste" href="https://www.youtube.com/@st.petronillawettringen2017/live" rel="noopener" hidden><span class="live__punkt" aria-hidden="true"></span><span class="live__text" id="live-text">Livestream</span><span class="live__los">Zum Livestream<svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></a>
+<a class="live" id="live-leiste" href="https://www.youtube.com/@st.petronillawettringen2017/live" rel="noopener" hidden><span class="live__punkt" aria-hidden="true"></span><span class="live__text" id="live-text">Livestream</span><span class="live__los"><span class="live__wort">Zum Livestream</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></a>
 
 <header class="kopf" id="kopf">
   <div class="innen kopf__in">
@@ -70,6 +70,7 @@
     </a>
     <nav class="kopf__aktionen" aria-label="Schnellzugriff">
       <a class="kopflink kopflink--breit" href="/#gottesdienste">Gottesdienste</a>
+      <a class="kopflink kopflink--breit" href="/#downloads">Downloads</a>
       <a class="kopflink kopflink--tel" href="tel:+4925571276" aria-label="Pfarrbüro anrufen: 02557 1276"><svg aria-hidden="true"><use href="#i-telefon"/></svg><span>02557 1276</span></a>
       <button class="kopfrund" type="button" id="a11y-knopf" aria-expanded="false" aria-controls="a11y-feld" aria-label="Barrierefreiheit" title="Barrierefreiheit"><svg aria-hidden="true"><use href="#i-a11y"/></svg></button>
       <button class="kopflink kopflink--menue" type="button" id="menue-knopf" aria-expanded="false" aria-controls="menue-feld"><svg aria-hidden="true"><use href="#i-menue"/></svg><span>Menü</span></button>
@@ -92,10 +93,10 @@
 
   <div class="klappfeld menue" id="menue-feld" hidden>
     <nav class="innen menue__in" aria-label="Hauptmenü">
-      <div class="menue__gruppe"><h2>Gottesdienste</h2><ul><li><a href="/#gottesdienste">Gottesdienstplan</a></li><li><a href="https://www.youtube.com/@st.petronillawettringen2017/live">Livestream</a></li><li><a href="/#termine">Termine</a></li></ul></div>
+      <div class="menue__gruppe"><h2>Gottesdienste</h2><ul><li><a href="/#gottesdienste">Gottesdienstplan</a></li><li><a href="https://www.youtube.com/@st.petronillawettringen2017/live">Livestream</a></li><li><a href="/#termine">Termine</a></li><li><a href="/#downloads">Messintention bestellen</a></li></ul></div>
       <div class="menue__gruppe"><h2>Sakramente</h2><ul><li><a href="/#taufe">Taufe</a></li><li><a href="/#erstkommunion">Erstkommunion</a></li><li><a href="/#firmung">Firmung</a></li><li><a href="/#anliegen">Hochzeit, Krankheit, Trauer</a></li></ul></div>
-      <div class="menue__gruppe"><h2>Gruppen und Verbände</h2><ul><li><a href="/#gruppen">Alle Gruppen</a></li><li><a href="/#g-messdiener">Messdiener</a></li><li><a href="/#g-sternsinger">Sternsinger</a></li><li><a href="/#g-juzi">Jugendzentrum Juzi</a></li><li><a href="/#g-choere">Chöre</a></li></ul></div>
-      <div class="menue__gruppe"><h2>Gemeindeleben</h2><ul><li><a href="/#neues">Neuigkeiten</a></li><li><a href="/#einrichtungen">Kitas und Familienzentrum</a></li><li><a href="/#geschichte">Geschichte</a></li><li><a href="/#downloads">Downloads</a></li></ul></div>
+      <div class="menue__gruppe"><h2>Gruppen und Verbände</h2><ul><li><a href="/#gruppen">Alle Gruppen</a></li><li><a href="/messdiener/">Messdiener</a></li><li><a href="/sternsinger/">Sternsinger</a></li><li><a href="/juzi/">Jugendzentrum Juzi</a></li><li><a href="/#g-choere">Chöre</a></li></ul></div>
+      <div class="menue__gruppe"><h2>Gemeindeleben</h2><ul><li><a href="/#neues">Neuigkeiten</a></li><li><a href="/#einrichtungen">Kitas und Familienzentrum</a></li><li><a href="/#geschichte">Geschichte</a></li><li><a href="/#downloads">Downloads und Formulare</a></li></ul></div>
       <div class="menue__gruppe"><h2>Pfarrzentren</h2><ul><li><a href="/#pfarrzentrum">Pfarrzentrum St. Petronilla</a></li><li><a href="/#franz-von-assisi-haus">Franz-von-Assisi-Haus, Bilk</a></li></ul></div>
       <div class="menue__gruppe"><h2>Ansprechpartner</h2><ul><li><a href="/#kontakt">Pfarrbüro</a></li><li><a href="/#seelsorge">Seelsorger</a></li><li><a href="/#nachricht">Nachricht schreiben</a></li><li><a href="/#orte">Kirchen und Orte</a></li></ul></div>
     </nav>
@@ -148,7 +149,7 @@
         <svg viewBox="10 0 830 594" aria-hidden="true"><use href="#logo"/></svg>
         <p><strong>Katholische Kirchengemeinde St. Petronilla</strong><br>Haverkamp 1, 48493 Wettringen<br><a href="tel:+4925571276">02557 1276</a> · <a href="mailto:stpetronilla-wettringen@bistum-muenster.de">E-Mail</a></p>
       </div>
-      <div><h2>Gottesdienste</h2><ul><li><a href="/#gottesdienste">Gottesdienstplan</a></li><li><a href="https://www.youtube.com/@st.petronillawettringen2017/live">Livestream</a></li><li><a href="/#downloads">Downloads</a></li><li><a href="/#anliegen">Sakramente</a></li></ul></div>
+      <div><h2>Gottesdienste</h2><ul><li><a href="/#gottesdienste">Gottesdienstplan</a></li><li><a href="https://www.youtube.com/@st.petronillawettringen2017/live">Livestream</a></li><li><a href="/#downloads">Downloads und Formulare</a></li><li><a href="/#anliegen">Sakramente</a></li></ul></div>
       <div><h2>Gemeinde</h2><ul><li><a href="/#gruppen">Gruppen und Verbände</a></li><li><a href="/#einrichtungen">Kitas und Familienzentrum</a></li><li><a href="/#pfarrzentrum">Pfarrzentren</a></li><li><a href="/#kontakt">Ansprechpartner</a></li></ul></div>
       <div><h2>Rechtliches</h2><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="/barrierefreiheit.html">Erklärung zur Barrierefreiheit</a></li><li><a href="https://www.bistum-muenster.de" rel="noopener">Bistum Münster</a></li></ul></div>
     </div>
@@ -159,6 +160,6 @@
 </footer>
 
 <div class="vorlesen-leiste" id="vorlesen-leiste" hidden role="status"><span id="vorlesen-text">Die Seite wird vorgelesen.</span><button type="button" id="vorlesen-stopp">Anhalten</button></div>
-<script src="/js/site.js?v=14"></script>
+<script src="/js/site.js?v=17"></script>
 </body>
 </html>

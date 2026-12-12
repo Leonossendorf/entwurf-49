@@ -229,7 +229,10 @@ $$('#gruppen-filter .chip').forEach(function(b){b.addEventListener('click',funct
 
 /* ---------- Anliegen → Formular ---------- */
 var kfChips=$$('#kf-anliegen .chip');
-function anliegenWaehlen(name){kfChips.forEach(function(x){x.setAttribute('aria-pressed',x.textContent.trim()===name?'true':'false')});}
+/* Hilfszeilen für Anliegen, die bestimmte Angaben brauchen (nur solange nichts Eigenes im Feld steht) */
+var VORLAGEN={'Messintention':'Für wen oder welches Anliegen: \nGewünschter Tag und Uhrzeit: \nKirche (St. Petronilla oder St. Michael): ','Raum im Pfarrzentrum':'Anlass: \nTag und Uhrzeit: \nAnzahl der Personen: '};
+function vorlage(name){var f=document.getElementById('kf-text');if(!f)return;var leer=!f.value.trim()||Object.keys(VORLAGEN).some(function(k){return f.value===VORLAGEN[k]});if(leer)f.value=VORLAGEN[name]||'';}
+function anliegenWaehlen(name){vorlage(name);kfChips.forEach(function(x){x.setAttribute('aria-pressed',x.textContent.trim()===name?'true':'false')});}
 kfChips.forEach(function(b){b.addEventListener('click',function(){anliegenWaehlen(b.textContent.trim())})});
 $$('[data-anliegen]').forEach(function(b){b.addEventListener('click',function(e){var n=b.getAttribute('data-anliegen');anliegenWaehlen(n);if(b.tagName==='BUTTON'){var f=document.getElementById('nachricht');f.scrollIntoView({block:'start',behavior:html.classList.contains('ruhig')?'auto':'smooth'});setTimeout(function(){document.getElementById('kf-weg').focus({preventScroll:true})},450);}})});
 var kf=document.getElementById('kontakt-form');
@@ -256,6 +259,14 @@ function bueroStatus(){
   $$('#buero-zeiten [data-tag]').forEach(function(el){el.classList.toggle('heute',+el.getAttribute('data-tag')===t)});
 }
 bueroStatus();setInterval(bueroStatus,60000);
+
+/* ---------- Direktlink auf einen Abschnitt: sicher ankommen, auch wenn Bilder und Plan noch nachladen ---------- */
+if(location.hash.length>1){(function(){
+  var ziel=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!ziel)return;var frei=false;
+  function hin(){if(!frei)ziel.scrollIntoView({block:'start',behavior:'instant'});}
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(n){window.addEventListener(n,function(){frei=true},{passive:true,once:true})});
+  hin();window.addEventListener('load',hin);[150,500,1200,2200].forEach(function(ms){setTimeout(hin,ms)});
+})();}
 
 /* ---------- Ruhiges Einblenden ---------- */
 var els=$$('.einblenden');
