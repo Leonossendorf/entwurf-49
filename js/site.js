@@ -77,18 +77,18 @@ var stopp=document.getElementById('vorlesen-stopp');if(stopp)stopp.addEventListe
 var ORTE={petronilla:'Pfarrkirche St. Petronilla',michael:'St. Michael, Bilk',marienheim:'Marienheim',elisabeth:'Caritas-Elisabethstift'};
 /* Gottesdienstordnung der Woche (Quelle: Pfarrbüro). Spalten: Datum, Uhrzeit, Ort, Gottesdienst, 'live' oder '', Zelebrant (optional).
    Messintentionen werden hier nie eingetragen. */
-var ORDNUNG={von:new Date(2026,11,5,0,0),bis:new Date(2026,11,12,12,0),text:'5. bis 12. Dezember',eintraege:[
- ['2026-12-05','17:00','petronilla','Vorabendmesse'],
- ['2026-12-06','08:00','petronilla','Heilige Messe'],
- ['2026-12-06','09:30','michael','Heilige Messe'],
- ['2026-12-06','11:00','petronilla','Heilige Messe, zugleich Kolping-Gedenktag','live'],
- ['2026-12-06','14:00','petronilla','Tauffeier'],
- ['2026-12-06','15:00','petronilla','Tauffeier'],
- ['2026-12-07','10:00','marienheim','Wortgottesdienst'],
- ['2026-12-08','10:15','elisabeth','Wortgottesdienst mit Kommunionfeier'],
- ['2026-12-10','19:30','petronilla','Heilige Messe'],
- ['2026-12-11','19:00','petronilla','Beichtgelegenheit'],
- ['2026-12-12','09:00','petronilla','Heilige Messe']
+var ORDNUNG={von:new Date(2026,11,12,0,0),bis:new Date(2026,11,19,12,0),text:'12. bis 19. Dezember',eintraege:[
+ ['2026-12-12','09:00','petronilla','Heilige Messe'],
+ ['2026-12-12','17:00','petronilla','Vorabendmesse'],
+ ['2026-12-13','08:00','petronilla','Heilige Messe'],
+ ['2026-12-13','09:30','michael','Heilige Messe'],
+ ['2026-12-13','11:00','petronilla','Heilige Messe','live'],
+ ['2026-12-13','16:30','petronilla','Mitsing-Adventskonzert der Feuerwehr Wettringen'],
+ ['2026-12-14','10:00','marienheim','Wortgottesdienst'],
+ ['2026-12-15','10:15','elisabeth','Heilige Messe'],
+ ['2026-12-17','19:30','petronilla','Heilige Messe'],
+ ['2026-12-18','19:00','petronilla','Beichtgelegenheit'],
+ ['2026-12-19','09:00','petronilla','Heilige Messe']
 ]};
 /* Besondere Termine außerhalb der Ordnung */
 var BESONDERS={};

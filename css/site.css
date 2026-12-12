@@ -570,73 +570,28 @@ html.kontrast .live{background:#000}
 .seitenkopf__welle{position:absolute;right:-30px;bottom:6px;width:min(560px,70vw);height:auto;color:var(--blau);opacity:.35}
 .seitenkopf--rot .seitenkopf__welle{color:var(--rot);opacity:.25}
 .seitenkopf--grau .seitenkopf__welle{color:var(--grau);opacity:.25}
-.knopf--insta{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);border-color:transparent;color:#fff}
-.knopf--insta:hover{background:linear-gradient(45deg,#d9802a,#b81f37 55%,#9c1471)}
 
 /* Inhalt der Unterseiten */
-.seite{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;padding-top:48px;padding-bottom:72px;align-items:start}
-.seite__haupt h2{font-size:1.7rem;margin:1.5em 0 .5em}
-.seite__haupt>:first-child,.seite__haupt>:first-child h2{margin-top:0}
-.seite__rand{display:grid;gap:20px;align-content:start}
-.fakten{margin:0;background:#fff;border:1px solid var(--linie);border-top:5px solid var(--rot);border-radius:var(--radius);padding:20px 22px}
-.fakten dt{font-weight:700;color:var(--grau);font-size:.95rem;margin-top:14px}
-.fakten dt:first-child{margin-top:0}
-.fakten dd{margin:2px 0 0;color:var(--ink)}
-.seite__bild{margin:0;border-radius:10px;overflow:hidden}
-.seite__bild img{width:100%}
-.seite__bild figcaption{padding:10px 2px 0;color:var(--grau-hell);font-size:1rem}
-.seite__bild--breit{margin:0 0 8px}
-.insta{display:flex;gap:18px;align-items:flex-start;margin-top:36px;padding:22px 24px;border-radius:10px;background:var(--rot-flaeche)}
-.insta>svg{width:44px;height:44px;flex:none;color:#c13584}
-.insta h2{margin:0 0 .3em!important;font-size:1.4rem!important}
-.insta p{margin:0 0 .6em}
 .textlink svg{width:20px;height:20px}
 .liste{padding-left:1.2em;margin:0 0 1.2em}
 .liste li{margin-bottom:.5em}
-.schritte{counter-reset:s;list-style:none;padding:0;margin:0 0 1.2em}
-.schritte li{counter-increment:s;position:relative;padding:4px 0 16px 54px}
-.schritte li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--rot);color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:800}
 .dateien{list-style:none;padding:0;margin:0 0 1.5em;display:grid;gap:10px}
 .dateien a{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--linie);border-radius:var(--radius);text-decoration:none;font-weight:700;color:var(--ink);background:#fff}
 .dateien a:hover{border-color:var(--blau-text);background:var(--blau-flaeche)}
 .dateien svg{width:28px;height:28px;flex:none;color:var(--rot)}
 .dateien small{margin-left:auto;font-weight:400;color:var(--grau-hell);white-space:nowrap;padding-left:10px}
-.woche{list-style:none;padding:0;margin:0 0 1.2em}
-.woche li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--linie)}
-.woche span{font-weight:700;color:var(--ink)}
-.choere{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.choere>div{padding:20px 22px;border-radius:10px;background:var(--blau-flaeche)}
-.choere>div:nth-child(2),.choere>div:nth-child(3){background:var(--rot-flaeche)}
-.choere h2{margin:0 0 .3em!important;font-size:1.35rem!important}
-.choere p{margin:0 0 .5em}
-.choere__wann{font-weight:700;color:var(--ink)}
-.kitas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-bottom:12px}
-.kita figure{margin:0 0 14px;border-radius:10px;overflow:hidden;aspect-ratio:3/2}
-.kita img{width:100%;height:100%;object-fit:cover}
-.kita h2{margin-top:0!important}
-.kita .fakten{border-top-color:var(--blau)}
-.weitere{padding-bottom:72px}
-.weitere h2{font-size:1.6rem}
 .recht{max-width:52em;padding-top:40px;padding-bottom:80px}
 .recht h2{font-size:1.35rem;margin:1.6em 0 .4em}
 .recht__stand{color:var(--grau-hell);margin-top:2em}
-@media (max-width:960px){.seite{grid-template-columns:minmax(0,1fr);gap:32px}}
-@media (max-width:640px){.kitas,.choere{grid-template-columns:minmax(0,1fr)}.woche li{grid-template-columns:minmax(0,1fr);gap:2px}.dateien small{display:none}}
+
 
 /* Gruppen als Karten mit Farbe je Bereich */
-a.gruppe{display:block;text-decoration:none;color:inherit}
 .gruppe{border-top:5px solid var(--ink)}
 .gruppe--rot{border-top-color:var(--rot)}
 .gruppe--blau{border-top-color:var(--blau)}
 .gruppe--grau{border-top-color:var(--grau)}
 .gruppe p{color:var(--text)}
-a.gruppe:hover h3{color:var(--rot)}
-.gruppe__mehr{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--blau-text);font-size:1rem}
-.gruppe__mehr svg{width:18px;height:18px}
-.gruppe__insta{display:inline-flex;align-items:center;gap:6px;font-size:1rem;font-weight:700;color:#b0306f;margin-right:16px}
-.gruppe__insta svg{width:18px;height:18px}
 .zwischen{margin:56px 0 20px;font-size:1.7rem}
-.mehrlink{margin:32px 0 0}
 
 /* Kirchen mit Foto */
 .kirchen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
@@ -652,17 +607,6 @@ a.gruppe:hover h3{color:var(--rot)}
 @media (max-width:640px){.kirchen{grid-template-columns:minmax(0,1fr)}}
 #orte h2{margin-bottom:0}
 
-/* Großer Abschluss jeder Unterseite */
-.schluss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:460px;background:var(--rot);color:#fff}
-.schluss__bild{overflow:hidden;background:var(--tief)}
-.schluss__bild img{width:100%;height:100%;object-fit:cover}
-.schluss__text{padding:64px clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.schluss h2{color:#fff;font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
-.schluss p{font-size:1.25rem;color:#fff;max-width:28em;margin:0 0 1.6em}
-.knopf--gross{font-size:1.25rem;padding:1em 1.5em;background:#fff;color:var(--rot);border-color:#fff}
-.knopf--gross:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-html.kontrast .schluss,html.kontrast .selbst{background:#000}
-@media (max-width:860px){.schluss{grid-template-columns:minmax(0,1fr);min-height:0}.schluss__bild{height:300px}.schluss__text{padding:44px 18px 52px}}
 
 /* Formular-Erfolg und Kontakt */
 .kontaktform h2{font-size:1.6rem}
@@ -673,3 +617,12 @@ html.kontrast .schluss,html.kontrast .selbst{background:#000}
 .neues--voll .strom{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 @media (max-width:640px){.neues--voll .strom{grid-template-columns:minmax(0,1fr)}}
+/* ===== 12.12.: eine einfache Seite, Gruppen mit direkten Links ===== */
+.gruppe__links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important}
+.glink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:2px solid var(--linie);border-radius:999px;background:#fff;color:var(--ink);font-size:1rem;font-weight:700;text-decoration:none}
+.glink:hover{border-color:var(--ink)}
+.glink svg{width:20px;height:20px;flex:none}
+.glink--insta{background:#b0306f;border-color:#b0306f;color:#fff}
+.glink--insta:hover{background:#8d2458;border-color:#8d2458}
+#downloads .dateien{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+@media (max-width:760px){#downloads .dateien{grid-template-columns:minmax(0,1fr)}}
